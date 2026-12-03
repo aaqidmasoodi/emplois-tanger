@@ -50,7 +50,7 @@ h3{font-size:18px}
 .warnbox{background:#fff4e0;color:#3b2a00;border:1px solid #f2c77a;border-radius:14px;padding:14px;margin-top:14px}
 textarea{width:100%;font-family:inherit;font-size:16px;line-height:1.5;padding:12px;border:1px solid #dde4f1;border-radius:12px;background:#fff;color:#111a2e;text-align:left}
 .copy{display:block;width:100%;font-size:16px;font-weight:bold;padding:14px;border-radius:12px;border:0;background:#0f3d8c;color:#fff;margin-top:10px;-webkit-appearance:none}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#fff;border-top:1px solid #dde4f1;display:-webkit-box;display:-webkit-flex;display:flex}
+.tabs-old{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#fff;border-top:1px solid #dde4f1;display:-webkit-box;display:-webkit-flex;display:flex}
 .tabs a{-webkit-box-flex:1;-webkit-flex:1;flex:1;text-align:center;padding:16px 2px;text-decoration:none;color:#0f3d8c;font-weight:bold;font-size:14px}
 .drawer-wrap{display:none}
 .drawer-wrap:target{display:block}
@@ -72,3 +72,22 @@ textarea{width:100%;font-family:inherit;font-size:16px;line-height:1.5;padding:1
 .cvit{background:#e3f6ef;color:#0b7457;font-weight:bold;margin-top:10px}
 .tabs a{font-size:13px;padding:16px 1px}.tabs a.tcv{color:#16a079}
 .btn.call{background:#0f3d8c}
+
+.jsonly{display:none}.js .jsonly{display:block}
+.save{display:none;width:100%;margin-top:4px;padding:14px;font-size:16px;font-weight:bold;font-family:inherit;border-radius:12px;border:2px solid #e0a800;background:#fff8e1;color:#7a5600;cursor:pointer;-webkit-appearance:none}
+.js .save{display:block}.nostore .save{display:none!important}
+.save.on{background:#e0a800;color:#fff;border-color:#e0a800}
+.savedbar{margin-top:10px;background:#fff8e1;border:2px solid #e0a800;color:#7a5600;text-decoration:none;border-radius:14px;padding:13px 16px;font-weight:bold}
+.savedbar b{float:right;background:#e0a800;color:#fff;border-radius:12px;padding:0 10px}.rtl .savedbar b{float:left}
+.svit small{background:#fff3c4!important;color:#7a5600!important}
+#mes-offres h2 small{background:#e0a800;color:#fff;border-radius:12px;padding:0 9px;font-size:15px}
+.btn.wa{background:#1f9d55;margin-top:10px}
+#sj-text{margin-top:10px}
+.tabs2{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#fff;border-top:1px solid #dde4f1;display:-webkit-box;display:-webkit-flex;display:flex;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 12px rgba(15,61,140,.08)}
+.tabs2 a{-webkit-box-flex:1;-webkit-flex:1;flex:1;text-align:center;padding:8px 4px 9px;text-decoration:none;color:#6b768f;font-size:13px;font-weight:bold}
+.tabs2 a.on{color:#0f3d8c}
+.tabs2 svg{display:block;width:26px;height:26px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs2 a.on svg{stroke-width:2.2}
+html,body{overflow-x:hidden}
+.chips{max-width:100vw}
+#offres{overflow:hidden}

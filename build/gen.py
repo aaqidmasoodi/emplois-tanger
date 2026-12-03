@@ -1,4 +1,4 @@
-import re, json, html, sys, os
+import re, json, html, sys, os, hashlib
 src, outdir = sys.argv[1], sys.argv[2]
 s = open(src, encoding='utf-8').read()
 e = lambda x: html.escape(str(x), quote=True)
@@ -21,6 +21,24 @@ TX['fr']['call_btn'] = 'Appeler'; TX['dr']['call_btn'] = 'عيطي'
 ST = {'fr': ["À vérifier", "Ouvert jusqu'au 13/12/2026", "Liste à jour", "Ancienne offre — suivre l'entreprise", "Ouvert jusqu'au 08/12/2026", "Horaire de jour à confirmer", "Ouvert jusqu'au 20/12/2026", "Ouvert jusqu'au 11/12/2026", "Ouvert jusqu'au 05/12/2026"],
       'dr': ["تأكدي واش باقي", "مفتوح حتى 13/12/2026", "لائحة جديدة", "عرض قديم — تبعي الشركة", "مفتوح حتى 08/12/2026", "تأكدي من خدمة النهار", "مفتوح حتى 20/12/2026", "مفتوح حتى 11/12/2026", "مفتوح حتى 05/12/2026"]}
 CATS = ["call", "office", "reception", "medical", "retail", "school", "factory"]
+SJ = {
+ 'fr': {'save': '☆ Enregistrer cette offre', 'saved': '★ Offre enregistrée — retirer', 'title': 'Mes offres enregistrées',
+        'empty': 'Aucune offre enregistrée pour le moment. Appuyez sur « ☆ Enregistrer cette offre » sous une offre pour la garder ici.',
+        'copy': 'Copier la liste', 'wa': 'Envoyer la liste par WhatsApp', 'copied': 'Liste copiée !', 'copyFail': 'Sélectionnez le texte ci-dessous et copiez-le.',
+        'nostore': 'Ce navigateur ne peut pas enregistrer (onglet privé ?). Ouvrez le site dans un onglet normal.', 'go': 'Voir mes offres enregistrées',
+        'tabJobs': 'Offres', 'tabCv': 'Mon CV', 'lang': 'fr'},
+ 'dr': {'save': '☆ سجلي هاد العرض', 'saved': '★ تسجل — حيديه', 'title': 'العروض اللي سجلتي',
+        'empty': 'ما سجلتي حتى عرض دابا. ضغطي على «☆ سجلي هاد العرض» تحت شي عرض باش يبقى هنا.',
+        'copy': 'كوبيي اللائحة', 'wa': 'صيفطي اللائحة فالواتساب', 'copied': 'تكوبات!', 'copyFail': 'حددي النص اللي لتحت وكوبييه.',
+        'nostore': 'هاد المتصفح ما يقدرش يسجل (صفحة Privée؟). حلي السيت فصفحة عادية.', 'go': 'شوفي العروض اللي سجلتي',
+        'tabJobs': 'العروض', 'tabCv': 'الـCV ديالي', 'lang': 'dr'}}
+ICON_JOBS = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg>'
+ICON_CV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><circle cx="10.5" cy="11" r="1.8"/><path d="M8 16.5c.6-1.4 1.5-2 2.5-2s1.9.6 2.5 2M14.5 11h1.5M14.5 14h1.5"/></svg>'
+def tabbar(L, active):
+    t = SJ[L]; home = 'index.html' if L == 'fr' else 'dr.html'
+    return ('<nav class="tabs2"><a href="%s#offres"%s>%s<span>%s</span></a><a href="cv.html"%s>%s<span>%s</span></a></nav>'
+            % (home, ' class="on"' if active == 'jobs' else '', ICON_JOBS, html.escape(t['tabJobs']),
+               ' class="on"' if active == 'cv' else '', ICON_CV, html.escape(t['tabCv'])))
 EXTRA = {'fr': {'top': 'Haut de page', 'menu': 'Menu', 'close': 'Fermer', 'cnt': 'offres', 'cv': 'Créer mon CV', 'cvTab': 'Mon CV', 'cvSub': 'Photo, formation, langues… et téléchargez un CV PDF prêt à envoyer. Tout est facultatif.'},
          'dr': {'top': 'الفوق', 'menu': 'القائمة', 'close': 'سدي', 'cnt': 'عرض', 'cv': 'صاوبي الـCV ديالك', 'cvTab': 'الـCV', 'cvSub': 'التصويرة، القراية، اللغات… وتيليشارجي CV فـPDF واجد باش تصيفطيه. كلشي اختياري.'}}
 
@@ -37,9 +55,10 @@ def page(L):
         alt = '<a class="btn alt" href="%s" target="_blank" rel="noopener">%s</a>' % (e(u2), e(t['other'])) if u2 else ''
         if ph:
             alt += '<a class="btn call" href="tel:%s">%s %s</a>' % (e(ph.replace(' ', '')), e(t['call_btn']), e(ph))
-        return ('<div class="job"><h3 dir="ltr">%s</h3><div class="who" dir="ltr">%s</div><div class="tags">%s</div><p>%s</p>'
-                '<div class="go"><a class="btn" href="%s" target="_blank" rel="noopener">%s</a>%s</div></div>'
-                % (e(ti), e(co), tags, e(wdr if rtl else wfr), e(u), e(t['open']), alt))
+        jid = hashlib.md5((ti + '|' + u).encode('utf-8')).hexdigest()[:10]
+        return (('<div class="job" data-id="' + jid + '"><h3 dir="ltr">%s</h3><div class="who" dir="ltr">%s</div><div class="tags">%s</div><p>%s</p>'
+                '<div class="go"><a class="btn" href="%s" target="_blank" rel="noopener">%s</a>%s</div>'
+                '<button type="button" class="save" data-save="' + jid + '">' + e(SJ[L]['save']) + '</button></div>') % (e(ti), e(co), tags, e(wdr if rtl else wfr), e(u), e(t['open']), alt))
     chips = ''.join('<a class="f" href="#c-%s">%s <small>%d</small></a>' % (c, e(t[c]), sum(1 for j in J if j[2] == c)) for c in CATS)
     groups = ''.join('<div class="cat" id="c-%s"><h2>%s <small>%d</small></h2><div class="grid">%s</div></div>'
                      % (c, e(t[c]), sum(1 for j in J if j[2] == c), ''.join(card(j) for j in J if j[2] == c)) for c in CATS)
@@ -64,6 +83,7 @@ def page(L):
   <div class="dh"><b>{e(t['logo'])}</b><a class="x" href="#top" aria-label="{e(x['close'])}">&times;</a></div>
   <h4>{e(t['mJobs'])}</h4>{dcats}
   <a class="it cvit" href="cv.html">{e(x['cv'])} &rarr;</a>
+  <a class="it svit jsonly" href="#mes-offres">{e(SJ[L]['title'])} <small class="savedcount">0</small></a>
   <h4>{e(t['mPages'])}</h4>{dsecs}
   <h4>{e(t['mLang'])}</h4>
   <div class="lg"><a href="index.html"{' class="on"' if not rtl else ''}>Français</a><a href="dr.html"{' class="on"' if rtl else ''}>الدارجة</a></div>
@@ -83,10 +103,21 @@ def page(L):
 </div>
 <div class="wrap">
  <a class="cvbanner" href="cv.html"><b>{e(x['cv'])} &rarr;</b><span>{e(x['cvSub'])}</span></a>
+ <a class="savedbar jsonly" href="#mes-offres">{e(SJ[L]['go'])} <b class="savedcount">0</b></a>
  <div class="sec" id="offres">
   <div class="chips">{chips}</div>
   <p class="count">{len(J)} {e(x['cnt'])}</p>
   {groups}
+ </div>
+ <div class="sec jsonly" id="mes-offres"><h2>{e(SJ[L]['title'])} <small class="savedcount">0</small></h2>
+  <div class="panel" id="saved-empty">{e(SJ[L]['empty'])}</div>
+  <div class="grid" id="saved-list"></div>
+  <div id="saved-tools" style="display:none">
+   <button type="button" class="copy" id="sj-copy">{e(SJ[L]['copy'])}</button>
+   <a class="btn wa" id="sj-wa" href="#" target="_blank" rel="noopener">{e(SJ[L]['wa'])}</a>
+   <p class="note" id="sj-msg"></p>
+   <textarea id="sj-text" rows="8" readonly style="display:none" dir="ltr"></textarea>
+  </div>
  </div>
  <div class="sec" id="sites"><h2>{e(t['sitesH'])}</h2><p class="note">{e(t['sitesP'])}</p><div class="grid">{boards}</div></div>
  <div class="sec" id="conseils"><h2>{e(t['tipsH'])}</h2><div class="panel"><ul>{li(t['tips'])}</ul></div>
@@ -108,9 +139,9 @@ Cordialement,
   <p class="center"><a href="#top">{e(x['top'])} &uarr;</a></p>
  </div>
 </div>
-<div class="tabs">
- <a href="#offres">{e(t['t1'])}</a><a href="#sites">{e(t['t2'])}</a><a href="#conseils">{e(t['t3'])}</a><a href="cv.html" class="tcv">{e(x['cvTab'])}</a><a href="#message">{e(t['t4'])}</a>
-</div>
+{tabbar(L, 'jobs')}
+<script>window.SJ={json.dumps(SJ[L], ensure_ascii=False)};</script>
+<script src="saved.js"></script>
 <script>
 (function(){{
  var b=document.getElementById('copy'),m=document.getElementById('msg'),o=document.getElementById('copied');
