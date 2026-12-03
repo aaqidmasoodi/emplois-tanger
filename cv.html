@@ -45,27 +45,31 @@ input:focus,textarea:focus,select:focus{outline:3px solid #16a079;outline-offset
 .status.show{opacity:.92}
 .warn{background:#fff4e0;border:1px solid #f2c77a;color:#3b2a00;border-radius:12px;padding:10px 12px;margin-top:10px;display:none}
 #pdflink{display:none;margin-top:10px;font-weight:bold}
-/* preview (also used for printing) */
-.cv{background:#fff;margin-top:16px;border:1px solid #dde4f1;border-radius:6px;overflow:hidden;display:-webkit-box;display:-webkit-flex;display:flex;font-size:12px;line-height:1.4;color:#1d2433}
-.cv .sd{width:34%;background:#0f3d8c;color:#dbe6ff;padding:14px 10px}
-.cv .mn{width:66%;padding:16px 14px}
-.cv .ph{display:block;width:70%;margin:0 auto 12px;border:3px solid #fff;border-radius:4px}
-.cv h4{color:#fff;font-size:12px;margin:12px 0 4px;border-bottom:1px solid #4d6fb3;padding-bottom:2px;text-transform:uppercase}
-.cv h5{color:#0f3d8c;font-size:13px;margin:12px 0 4px;border-bottom:1px solid #dde4f1;padding-bottom:2px;text-transform:uppercase}
-.cv .nm{font-size:22px;font-weight:bold;color:#0f3d8c;line-height:1.1}
-.cv .ti{color:#16a079;font-weight:bold;font-size:13px;margin-top:3px}
-.cv p{margin:0 0 4px}
+/* preview: real A4 page scaled to the screen, same proportions as the PDF */
+.pgwrap{position:relative;margin-top:16px;overflow:hidden;border:1px solid #dde4f1;border-radius:6px;background:#fff;box-shadow:0 2px 10px rgba(15,61,140,.12)}
+.pglabel{font-size:13px;color:#55627e;margin:14px 0 0;text-align:center}
+.cv{position:absolute;top:0;left:0;width:794px;height:1123px;background:#fff;overflow:hidden;-webkit-transform-origin:0 0;transform-origin:0 0;font-family:Helvetica,Arial,sans-serif;color:#1d2433;line-height:1.32}
+.cv .sd{position:absolute;top:0;left:0;bottom:0;width:265px;background:#0f3d8c;color:#dee8ff;padding:45px 34px 20px;font-size:12.4px}
+.cv .mn{position:absolute;top:0;left:265px;right:0;padding:42px 42px 20px 34px;font-size:13.3px}
+.cv .ph{display:block;width:144px;height:189px;margin:0 0 18px 23px;border:4px solid #fff;background:#fff;object-fit:cover}
+.cv h4{color:#fff;font-size:14px;margin:14px 0 6px;border-bottom:1px solid #5a7dbe;padding-bottom:3px;text-transform:uppercase}
+.cv h5{color:#0f3d8c;font-size:16px;margin:16px 0 6px;border-bottom:1.5px solid #d2dcee;padding-bottom:3px;text-transform:uppercase}
+.cv .nm{font-size:32px;font-weight:bold;color:#0f3d8c;line-height:1.15}
+.cv .ti{color:#16a079;font-weight:bold;font-size:16.7px;margin-top:6px}
+.cv p{margin:0 0 3px}
 .cv ul{margin:0;padding-left:16px}
-.cv .gr{color:#6b768f}
-.cv .e{margin-bottom:6px}
+.cv li{margin:0 0 1px}
+.cv .gr{color:#6e7891;font-size:12.4px}
+.cv .e{margin-bottom:8px}
+.cv b{font-size:14px}
 .empty{color:#6b768f;text-align:center;padding:20px}
 @media print{
  @page{size:A4;margin:0}
  body{background:#fff;padding:0}
- .noprint,.header,.status{display:none!important}
+ .noprint,.header,.status,.pglabel{display:none!important}
  .wrap{max-width:none;padding:0}
- .cv{margin:0;border:0;border-radius:0;min-height:297mm;font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .cv .sd{padding:12mm 6mm}.cv .mn{padding:14mm 10mm}
+ .pgwrap{margin:0;border:0;border-radius:0;box-shadow:none;width:210mm!important;height:297mm!important}
+ .cv{-webkit-transform:scale(1)!important;transform:none!important;width:210mm;height:297mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
@@ -102,7 +106,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid #16a079;outline-offset
   </div>
   <label>Poste recherché <span class="ar">الخدمة اللي باغية (مثلا: Conseillère clientèle)</span></label>
   <input type="text" data-f="titre" list="titres" placeholder="Ex. : Conseillère clientèle / Assistante administrative">
-  <datalist id="titres"><option value="Conseillère clientèle francophone"><option value="Téléconseillère"><option value="Assistante administrative"><option value="Hôtesse d'accueil / Réceptionniste"><option value="Secrétaire médicale"><option value="Conseillère de vente"><option value="Agent de saisie"><option value="Assistante maternelle"></datalist>
+  <datalist id="titres"><option value="Conseillère clientèle francophone"><option value="Téléconseillère"><option value="Assistante administrative"><option value="Hôtesse d'accueil / Réceptionniste"><option value="Secrétaire médicale"><option value="Conseillère de vente"><option value="Agent de saisie"><option value="Assistante maternelle"><option value="Agent de contrôle qualité"><option value="Opératrice de saisie"><option value="Opératrice de production"></datalist>
   <div class="row2">
    <div class="c"><label>Téléphone <span class="ar">رقم التيليفون</span></label><input type="tel" data-f="tel" placeholder="06 .. .. .. .."></div>
    <div class="c"><label>E-mail <span class="ar">الإيميل</span></label><input type="email" data-f="email" autocapitalize="off"></div>
@@ -173,6 +177,8 @@ input:focus,textarea:focus,select:focus{outline:3px solid #16a079;outline-offset
  <div class="box">
   <h2><span class="n">8</span>Mon CV</h2>
   <span class="ar">شوفي الـCV ديالك وتيليشارجي الـPDF</span>
+  <button class="btn g" type="button" id="spell" style="display:block;width:100%;margin:10px 0 0">Vérifier l'orthographe ✓ <span class="ar" style="display:inline">صححي الأخطاء</span></button>
+  <div id="spellres"></div>
   <button class="btn big" type="button" id="mkpdf">Télécharger le CV en PDF ⬇</button>
   <a id="pdflink" href="#" target="_blank" rel="noopener">Le téléchargement ne démarre pas ? Appuyez ici pour ouvrir le PDF.<span class="ar">إلا ما تيليشارجاش، ضغطي هنا</span></a>
   <div class="warn" id="pdfwarn"></div>
@@ -227,7 +233,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid #16a079;outline-offset
 <script>
 (function(){
 var KEY='cv_tanger_v1';
-var COMP=["Accueil et orientation des clients","Communication orale en français","Réception et gestion des appels","Saisie de données","Classement et archivage","Gestion des rendez-vous","Vente et conseil client","Encaissement / caisse","Rédaction de courriers simples","Travail en équipe","Gestion des réclamations"];
+var COMP=["Accueil et orientation des clients","Communication orale en français","Réception et gestion des appels","Saisie de données","Classement et archivage","Gestion des rendez-vous","Vente et conseil client","Encaissement / caisse","Rédaction de courriers simples","Travail en équipe","Gestion des réclamations","Contrôle qualité visuel","Respect des procédures et des normes","Rigueur et précision","Travail sur ligne de production","Respect des consignes de sécurité"];
 var INFO=["Microsoft Word","Microsoft Excel (bases)","Internet et e-mail","PowerPoint (bases)","Saisie rapide au clavier","Réseaux sociaux","WhatsApp et smartphone","Recherche sur Google","Canva (bases)"];
 var QUAL=["Sérieuse","Ponctuelle","Souriante","Organisée","Motivée","Patiente","Dynamique","Honnête","Polie","Apprend vite","Responsable","Calme","Discrète","Respectueuse","Bonne présentation","Aime aider les autres","Débrouillarde","Flexible","Travailleuse","Bonne écoute"];
 var SAVOIR=["Patience avec les enfants","Aide aux devoirs","Cuisine et pâtisserie","Couture et broderie","Rangement et organisation","Accueil des invités","Gestion d'un petit budget","Calcul mental","Prise de messages et de notes","Utilisation du smartphone","Prendre soin des personnes âgées","Décoration et sens du détail"];
@@ -235,6 +241,7 @@ var ACTIV=["Bénévolat dans une association","Distribution de paniers pendant l
 var DISPO=["Disponible immédiatement","Temps plein","Horaires de jour","Temps partiel possible","Prête à suivre une formation"];
 var INTER=["Lecture","Cuisine","Pâtisserie","Couture","Dessin","Musique","Marche et sport","Décoration","Photographie","Cinéma","Bénévolat","Apprendre les langues"];
 var EXPIDEAS=[
+ ["Opératrice de production / contrôle qualité","Usine automobile, zone franche de Tanger","Contrôle visuel de la qualité des pièces\nRespect des consignes de qualité et de sécurité\nTravail en équipe sur une ligne de production\nSignalement des pièces non conformes"],
  ["Aide au commerce familial","Commerce familial, Tanger","Accueil et conseil des clients\nEncaissement et rendu de monnaie\nRangement et mise en rayon"],
  ["Garde d'enfants","Familles du quartier, Tanger","Garde et surveillance d'enfants\nAide aux devoirs\nPréparation des repas et des activités"],
  ["Cours de soutien scolaire","À domicile, Tanger","Aide aux devoirs en français pour des élèves du primaire\nPréparation d'exercices\nSuivi des progrès avec les parents"],
@@ -329,7 +336,7 @@ function model(){var m={name:trim(trim(d.prenom)+" "+trim(d.nom)),titre:trim(d.t
 
 /* preview */
 function preview(){var m=model(),s="",n="";
- if(!m.name&&!m.titre&&!m.contact.length&&!m.form.length&&!m.exp.length&&!m.comp.length&&!m.activ.length&&!d.photo){$("preview").innerHTML='<div class="cv"><div class="empty" style="width:100%">Votre CV apparaîtra ici.<span class="ar">الـCV ديالك غادي يبان هنا.</span></div></div>';return}
+ if(!m.name&&!m.titre&&!m.contact.length&&!m.form.length&&!m.exp.length&&!m.comp.length&&!m.activ.length&&!d.photo){$("preview").innerHTML='<div class="pgwrap"><div class="empty">Votre CV apparaîtra ici.<span class="ar">الـCV ديالك غادي يبان هنا.</span></div></div>';return}
  if(d.photo)s+='<img class="ph" src="'+d.photo+'" alt="">';
  if(m.contact.length){s+='<h4>Contact</h4>';each(m.contact,function(c){s+='<p>'+esc(c[1])+'</p>'})}
  if(m.langues.length){s+='<h4>Langues</h4>';each(m.langues,function(c){s+='<p>'+esc(c)+'</p>'})}
@@ -343,7 +350,11 @@ function preview(){var m=model(),s="",n="";
  if(m.form.length){n+='<h5>Formation</h5>';each(m.form,function(x){n+='<div class="e">'+(x.dates?'<div class="gr">'+esc(x.dates)+'</div>':'')+'<b>'+esc(x.diplome)+'</b>'+(x.ecole?'<div>'+esc(x.ecole)+'</div>':'')+'</div>'})}
  if(m.comp.length){n+='<h5>Compétences</h5><ul>';each(m.comp,function(c){n+='<li>'+esc(c)+'</li>'});n+='</ul>'}
  if(m.activ.length){n+='<h5>Activités et bénévolat</h5><ul>';each(m.activ,function(c){n+='<li>'+esc(c)+'</li>'});n+='</ul>'}
- $("preview").innerHTML='<div class="cv"><div class="sd">'+s+'</div><div class="mn">'+n+'</div></div>'}
+ $("preview").innerHTML='<p class="pglabel">Aperçu de la page A4 (comme le PDF) — شكل الصفحة بحال الـPDF</p><div class="pgwrap" id="pgwrap"><div class="cv" id="cvpage"><div class="sd">'+s+'</div><div class="mn">'+n+'</div></div></div>';fit()}
+function fit(){var w=$("pgwrap"),c=$("cvpage");if(!w||!c)return;var k=w.clientWidth/794;if(!k)return;
+ c.style.webkitTransform="scale("+k+")";c.style.transform="scale("+k+")";w.style.height=Math.round(1123*k)+"px"}
+var fitT;window.addEventListener("resize",function(){clearTimeout(fitT);fitT=setTimeout(fit,150)});
+window.addEventListener("orientationchange",function(){setTimeout(fit,300)});
 function update(){save();preview()}
 
 /* PDF */
@@ -388,6 +399,43 @@ $("mkpdf").addEventListener("click",function(){$("pdfwarn").style.display="none"
  try{var url=r.doc.output("bloburl");var a=$("pdflink");a.href=url;a.style.display="block"}catch(e){}
  try{r.doc.save(fname())}catch(e){}});
 $("doprint").addEventListener("click",function(){try{window.print()}catch(e){alertBox("Impression non disponible sur ce téléphone.")}});
+
+/* spelling: common mistakes -> fixes */
+var FIX={"moroccaine":["Marocaine"],"morrocaine":["Marocaine"],"marrocaine":["Marocaine"],"moroccan":["Marocaine"],"celebataire":["Célibataire"],"celibataire":["Célibataire"],"célébataire":["Célibataire"],
+ "siences":["sciences"],"sciance":["science"],"sciances":["sciences"],"francais":["français"],"francaise":["française"],"francaises":["françaises"],
+ "facultés":["Faculté","ecole"],"faculte":["Faculté"],"etudes":["Études","diplome"],"lettre":["Lettres","ecole|diplome"],
+ "assistance":["Assistante","titre|poste"],"assistant":["Assistante","titre|poste"],"vendeur":["Vendeuse","titre|poste"],
+ "secretaire":["Secrétaire"],"receptionniste":["Réceptionniste"],"hotesse":["Hôtesse"],"telephone":["téléphone"],"experience":["expérience"],
+ "qualite":["qualité"],"controle":["contrôle"],"control":["Contrôle qualité","missions"],"anglai":["Anglais"],"tetouan":["Tétouan"],"fes":["Fès","ecole|adresse"]};
+var CAPS={"arabe":"Arabe","darija":"Darija","français":"Français","francais":"Français","anglais":"Anglais","espagnol":"Espagnol"};
+function spellScan(){var out=[];
+ function chk(val,path){if(!val)return;var words=String(val).match(/[A-Za-zÀ-ÿ]+/g)||[];each(words,function(w){var k=w.toLowerCase(),f=FIX[k],to;
+  if(/^langues/.test(path)&&CAPS[k]){to=CAPS[k]}
+  else if(f){if(f[1]&&!new RegExp(f[1]).test(path))return;to=f[0];
+   if(w.charAt(0)!==w.charAt(0).toLowerCase())to=to.charAt(0).toUpperCase()+to.slice(1)}
+  else if(k==="tanger"&&w==="tanger")to="Tanger";
+  if(!to||to===w)return;out.push({path:path,from:w,to:to})})}
+ each(["titre","adresse","nationalite","situation","profil","autresComp","interets"],function(k){chk(d[k],k)});
+ each(d.formation,function(x,i){chk(x.dates,"formation."+i+".dates");chk(x.diplome,"formation."+i+".diplome");chk(x.ecole,"formation."+i+".ecole")});
+ each(d.experience,function(x,i){chk(x.poste,"experience."+i+".poste");chk(x.entreprise,"experience."+i+".entreprise");chk(x.missions,"experience."+i+".missions")});
+ each(d.langues,function(x,i){chk(x.nom,"langues."+i+".nom")});
+ /* duplicate languages / odd dates */
+ var seen={},dup=[];each(d.langues,function(l){var k=trim(l.nom).toLowerCase().replace(/ç/g,"c");if(!k)return;if(seen[k])dup.push(trim(l.nom));seen[k]=1});
+ var extra=[];if(dup.length)extra.push("Langue en double : « "+esc(dup.join(", "))+" ». Gardez une seule ligne par langue.<span class='ar'>كاينة لغة مكتوبة جوج مرات. خلي غير سطر واحد لكل لغة.</span>");
+ each(d.formation.concat(d.experience),function(x){if(/_/.test(x.dates||""))extra.push("Dates : écrivez « 2023 – 2024 » plutôt que « "+esc(x.dates)+" ».<span class='ar'>كتبي التواريخ بحال: 2023 – 2024</span>")});
+ return{fix:out,extra:extra}}
+function getP(path){var a=path.split("."),o=d;for(var i=0;i<a.length-1;i++)o=o[a[i]];return[o,a[a.length-1]]}
+function spellShow(){var r=spellScan(),h="";
+ if(!r.fix.length&&!r.extra.length){h='<div class="tip">Aucune faute trouvée dans la liste ✓<span class="ar">ما لقينا حتى غلطة ✓</span></div>'}
+ else{h='<div class="tip">';each(r.fix,function(f,i){h+='<div style="margin:6px 0"><s>'+esc(f.from)+'</s> → <b>'+esc(f.to)+'</b> <button type="button" class="btn" style="padding:6px 12px;font-size:14px;margin:0 0 0 6px" data-fx="'+i+'">Corriger</button></div>'});
+  each(r.extra,function(t){h+='<div style="margin:6px 0">⚠ '+t+'</div>'});
+  if(r.fix.length)h+='<button type="button" class="btn b" data-fx="all" style="margin-top:8px">Tout corriger — صححي كلشي</button>';h+='</div>'}
+ $("spellres").innerHTML=h;$("spellres")._r=r}
+function spellApply(f){var t=getP(f.path),o=t[0],k=t[1];o[k]=String(o[k]).replace(new RegExp("(^|[^A-Za-zÀ-ÿ])"+f.from+"(?![A-Za-zÀ-ÿ])"),"$1"+f.to)}
+$("spell").addEventListener("click",spellShow);
+$("spellres").addEventListener("click",function(e){var t=e.target,v=t.getAttribute&&t.getAttribute("data-fx");if(v===null||v===undefined)return;var r=$("spellres")._r;
+ if(v==="all")each(r.fix,spellApply);else spellApply(r.fix[+v]);
+ each(F,function(el){el.value=d[el.getAttribute("data-f")]||""});each(["formation","experience","langues"],renderList);update();spellShow()});
 
 /* experience ideas */
 (function(){var box=$("expideas"),h="";each(EXPIDEAS,function(x,i){h+='<button type="button" class="btn g" data-idea="'+i+'" style="font-size:14px;padding:10px 12px">+ '+esc(x[0])+'</button>'});box.innerHTML=h;
