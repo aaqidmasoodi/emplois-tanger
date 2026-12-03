@@ -15,11 +15,11 @@ for L, b in blocks.items():
     d = dict(re.findall(r'(\w+):' + STR, b))
     d['tips'] = lists(b, 'tips'); d['help'] = lists(b, 'help')
     TX[L] = {k: (v.replace('\\"', '"') if isinstance(v, str) else v) for k, v in d.items()}
-TX['fr']['factory'] = 'Usine (débutantes)'; TX['dr']['factory'] = 'معمل (بلا تجربة)'
+TX['fr']['factory'] = 'Usine et contrôle qualité'; TX['dr']['factory'] = 'المعمل والكونترول ديال الجودة'
 TX['fr']['call_btn'] = 'Appeler'; TX['dr']['call_btn'] = 'عيطي'
 
-ST = {'fr': ["À vérifier", "Ouvert jusqu'au 13/12/2026", "Liste à jour", "Ancienne offre — suivre l'entreprise", "Ouvert jusqu'au 08/12/2026", "Horaire de jour à confirmer", "Ouvert jusqu'au 20/12/2026"],
-      'dr': ["تأكدي واش باقي", "مفتوح حتى 13/12/2026", "لائحة جديدة", "عرض قديم — تبعي الشركة", "مفتوح حتى 08/12/2026", "تأكدي من خدمة النهار", "مفتوح حتى 20/12/2026"]}
+ST = {'fr': ["À vérifier", "Ouvert jusqu'au 13/12/2026", "Liste à jour", "Ancienne offre — suivre l'entreprise", "Ouvert jusqu'au 08/12/2026", "Horaire de jour à confirmer", "Ouvert jusqu'au 20/12/2026", "Ouvert jusqu'au 11/12/2026", "Ouvert jusqu'au 05/12/2026"],
+      'dr': ["تأكدي واش باقي", "مفتوح حتى 13/12/2026", "لائحة جديدة", "عرض قديم — تبعي الشركة", "مفتوح حتى 08/12/2026", "تأكدي من خدمة النهار", "مفتوح حتى 20/12/2026", "مفتوح حتى 11/12/2026", "مفتوح حتى 05/12/2026"]}
 CATS = ["call", "office", "reception", "medical", "retail", "school", "factory"]
 EXTRA = {'fr': {'top': 'Haut de page', 'menu': 'Menu', 'close': 'Fermer', 'cnt': 'offres', 'cv': 'Créer mon CV', 'cvTab': 'Mon CV', 'cvSub': 'Photo, formation, langues… et téléchargez un CV PDF prêt à envoyer. Tout est facultatif.'},
          'dr': {'top': 'الفوق', 'menu': 'القائمة', 'close': 'سدي', 'cnt': 'عرض', 'cv': 'صاوبي الـCV ديالك', 'cvTab': 'الـCV', 'cvSub': 'التصويرة، القراية، اللغات… وتيليشارجي CV فـPDF واجد باش تصيفطيه. كلشي اختياري.'}}
