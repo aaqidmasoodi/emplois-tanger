@@ -139,6 +139,8 @@ input:focus,textarea:focus,select:focus{outline:3px solid #16a079;outline-offset
   <div class="tip">Pas d'expérience ? Laissez vide : le CV mettra en avant vos langues et vos compétences.<span class="ar">ما عندكش تجربة؟ خليها خاوية، الـCV غادي يبين اللغات والمهارات ديالك.</span></div>
   <div id="experience"></div>
   <button class="btn b" type="button" data-add="experience">+ Ajouter une expérience</button>
+  <p style="margin:14px 0 0;font-weight:bold">Idées d'expérience (appuyez pour ajouter) :<span class="ar">أفكار ديال التجربة (ضغطي باش تزيديها):</span></p>
+  <div id="expideas"></div>
  </div>
 
  <div class="box">
@@ -157,7 +159,15 @@ input:focus,textarea:focus,select:focus{outline:3px solid #16a079;outline-offset
   <div class="chips" data-chips="info"></div>
   <h2 style="margin-top:18px">Qualités</h2><span class="ar">الصفات ديالك</span>
   <div class="chips" data-chips="qualites"></div>
-  <label>Centres d'intérêt <span class="opt">facultatif</span><span class="ar">الهوايات (مثلا: القراءة، الطبخ، الرياضة)</span></label><input type="text" data-f="interets" placeholder="Lecture, cuisine, marche…">
+  <h2 style="margin-top:18px">Savoir-faire du quotidien</h2><span class="ar">حوايج كتعرفي ديريهم فالدار ولا مع العائلة: كيتحسبو!</span>
+  <div class="chips" data-chips="savoirFaire"></div>
+  <h2 style="margin-top:18px">Activités et bénévolat</h2><span class="ar">الجمعيات، التطوع، الأنشطة فالليسي ولا دار الشباب</span>
+  <div class="chips" data-chips="activites"></div>
+  <h2 style="margin-top:18px">Disponibilité</h2><span class="ar">إمتى تقدري تبداي الخدمة</span>
+  <div class="chips" data-chips="dispo"></div>
+  <h2 style="margin-top:18px">Centres d'intérêt</h2><span class="ar">الهوايات ديالك</span>
+  <div class="chips" data-chips="interetsC"></div>
+  <label>Autres centres d'intérêt <span class="opt">facultatif</span><span class="ar">الهوايات (مثلا: القراءة، الطبخ، الرياضة)</span></label><input type="text" data-f="interets" placeholder="Lecture, cuisine, marche…">
  </div>
 
  <div class="box">
@@ -171,6 +181,35 @@ input:focus,textarea:focus,select:focus{outline:3px solid #16a079;outline-offset
 </div>
 
 <div class="wrap"><div id="preview"></div></div>
+
+<div class="wrap noprint">
+ <div class="box" id="envoyer">
+  <h2><span class="n">9</span>Envoyer ma candidature</h2>
+  <span class="ar">صيفطي الـCV ديالك للشركة بالإيميل ولا بالواتساب</span>
+  <div class="tip"><b>Pas encore d'e-mail ?</b> Créez une adresse Gmail gratuite :
+   <ol style="margin:6px 0 0;padding-left:20px">
+    <li>Ouvrez <a href="https://accounts.google.com/signup" target="_blank" rel="noopener">accounts.google.com/signup</a></li>
+    <li>Écrivez votre prénom et votre nom, puis votre date de naissance.</li>
+    <li>Choisissez une adresse sérieuse, par exemple <b>prenom.nom@gmail.com</b> (pas de surnom).</li>
+    <li>Choisissez un mot de passe et <b>notez-le sur papier</b>.</li>
+    <li>Google envoie un code par SMS à votre numéro : écrivez ce code.</li>
+    <li>Ensuite, écrivez votre adresse dans l'étape 2 (« E-mail »).</li>
+   </ol>
+   <span class="ar">ما عندكش إيميل؟ دخلي لـ accounts.google.com/signup، كتبي سميتك ونسبك وتاريخ الازدياد، ختاري إيميل محترم بحال prenom.nom@gmail.com، ديري كلمة السر وكتبيها فورقة، ومن بعد كتبي الكود اللي غادي يجيك فالميساج. من بعد زيدي الإيميل فالخطوة 2.</span>
+  </div>
+  <div class="tip"><b>Lire mes e-mails :</b> ouvrez <a href="https://mail.google.com" target="_blank" rel="noopener">mail.google.com</a> dans Safari ou Chrome. Sur iPhone, vous pouvez aussi ajouter Gmail dans l'app <b>Mail</b> : Réglages → Mail → Comptes → Ajouter un compte → Google. C'est le plus simple pour joindre le CV.
+   <span class="ar">باش تقراي الإيميلات: حلي mail.google.com فـSafari ولا Chrome. فالآيفون تقدري تزيدي Gmail فتطبيق Mail: Réglages ← Mail ← Comptes ← Ajouter un compte ← Google.</span></div>
+  <label>E-mail de l'entreprise <span class="ar">الإيميل ديال الشركة (كاين فالإعلان)</span></label>
+  <input type="email" data-f="sendTo" autocapitalize="off" placeholder="recrutement@entreprise.ma">
+  <label>WhatsApp de l'entreprise <span class="ar">نمرة الواتساب ديال الشركة (إلا كانت فالإعلان)</span></label>
+  <input type="tel" data-f="sendWa" placeholder="06 .. .. .. ..">
+  <button class="btn big b" type="button" id="sendmail">Préparer l'e-mail ✉</button>
+  <button class="btn big" type="button" id="sendwa" style="background:#1f9d55">Envoyer par WhatsApp</button>
+  <div class="warn" id="sendwarn"></div>
+  <div class="tip"><b>Important :</b> le message s'écrit tout seul, mais il faut <b>joindre le PDF du CV</b> vous-même (trombone 📎 dans Mail ou Gmail, ou « Document » dans WhatsApp). Téléchargez d'abord le CV à l'étape 8.
+   <span class="ar">الميساج كيتكتب بوحدو، ولكن خاصك تزيدي الـPDF ديال الـCV بيديك (📎 فالإيميل، ولا «Document» فالواتساب). تيليشارجي الـCV الأول فالخطوة 8.</span></div>
+ </div>
+</div>
 
 <div class="wrap noprint">
  <div class="box">
@@ -189,8 +228,18 @@ input:focus,textarea:focus,select:focus{outline:3px solid #16a079;outline-offset
 (function(){
 var KEY='cv_tanger_v1';
 var COMP=["Accueil et orientation des clients","Communication orale en français","Réception et gestion des appels","Saisie de données","Classement et archivage","Gestion des rendez-vous","Vente et conseil client","Encaissement / caisse","Rédaction de courriers simples","Travail en équipe","Gestion des réclamations"];
-var INFO=["Microsoft Word","Microsoft Excel (bases)","Internet et e-mail","PowerPoint (bases)","Saisie rapide au clavier","Réseaux sociaux"];
-var QUAL=["Sérieuse","Ponctuelle","Souriante","Organisée","Motivée","Patiente","Dynamique","Honnête","Polie","Apprend vite"];
+var INFO=["Microsoft Word","Microsoft Excel (bases)","Internet et e-mail","PowerPoint (bases)","Saisie rapide au clavier","Réseaux sociaux","WhatsApp et smartphone","Recherche sur Google","Canva (bases)"];
+var QUAL=["Sérieuse","Ponctuelle","Souriante","Organisée","Motivée","Patiente","Dynamique","Honnête","Polie","Apprend vite","Responsable","Calme","Discrète","Respectueuse","Bonne présentation","Aime aider les autres","Débrouillarde","Flexible","Travailleuse","Bonne écoute"];
+var SAVOIR=["Patience avec les enfants","Aide aux devoirs","Cuisine et pâtisserie","Couture et broderie","Rangement et organisation","Accueil des invités","Gestion d'un petit budget","Calcul mental","Prise de messages et de notes","Utilisation du smartphone","Prendre soin des personnes âgées","Décoration et sens du détail"];
+var ACTIV=["Bénévolat dans une association","Distribution de paniers pendant le Ramadan","Aide aux devoirs pour les enfants du quartier","Organisation de fêtes et d'événements familiaux","Activités à la Maison des jeunes","Club de lecture ou de théâtre au lycée","Collecte de dons pour une association","Participation à des ateliers ou formations gratuites"];
+var DISPO=["Disponible immédiatement","Temps plein","Horaires de jour","Temps partiel possible","Prête à suivre une formation"];
+var INTER=["Lecture","Cuisine","Pâtisserie","Couture","Dessin","Musique","Marche et sport","Décoration","Photographie","Cinéma","Bénévolat","Apprendre les langues"];
+var EXPIDEAS=[
+ ["Aide au commerce familial","Commerce familial, Tanger","Accueil et conseil des clients\nEncaissement et rendu de monnaie\nRangement et mise en rayon"],
+ ["Garde d'enfants","Familles du quartier, Tanger","Garde et surveillance d'enfants\nAide aux devoirs\nPréparation des repas et des activités"],
+ ["Cours de soutien scolaire","À domicile, Tanger","Aide aux devoirs en français pour des élèves du primaire\nPréparation d'exercices\nSuivi des progrès avec les parents"],
+ ["Bénévole","Association, Tanger","Accueil et orientation des bénéficiaires\nOrganisation de distributions\nTravail en équipe"],
+ ["Aide à la vente (saisonnière)","Boutique, Tanger","Accueil des clients pendant les fêtes\nConseil et vente\nEmballage des cadeaux"]];
 var LEVELS=["Langue maternelle","Courant","Bon niveau","Intermédiaire","Notions"];
 var LISTS={
  formation:[["dates","Année(s)","العام","Ex. : 2022 – 2024"],["diplome","Diplôme / études","الديبلوم ولا شنو قريتي","Ex. : Études en Lettres françaises (2 années validées)"],["ecole","Établissement, ville","المؤسسة والمدينة","Ex. : Faculté des Lettres et Sciences Humaines, Tanger"]],
@@ -200,7 +249,7 @@ var LISTS={
 function blank(){return{photo:"",prenom:"",nom:"",titre:"",tel:"",email:"",adresse:"",naissance:"",nationalite:"",situation:"",permis:"",profil:"",autresComp:"",interets:"",
  formation:[{dates:"",diplome:"",ecole:""}],experience:[],
  langues:[{nom:"Arabe",niveau:"Langue maternelle"},{nom:"Darija",niveau:"Langue maternelle"},{nom:"Français",niveau:"Courant"},{nom:"Anglais",niveau:"Notions"}],
- competences:[],info:[],qualites:[]};}
+ competences:[],info:[],qualites:[],savoirFaire:[],activites:[],dispo:[],interetsC:[],sendTo:"",sendWa:""};}
 var d=blank(),canStore=true;
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -240,9 +289,9 @@ each(document.querySelectorAll("[data-add]"),function(b){b.addEventListener("cli
  each(LISTS[n],function(f){o[f[0]]=f[0]==="niveau"?"Intermédiaire":""});d[n].push(o);renderList(n);update()})});
 
 /* chips */
-var CH={competences:COMP,info:INFO,qualites:QUAL};
+var CH={competences:COMP,info:INFO,qualites:QUAL,savoirFaire:SAVOIR,activites:ACTIV,dispo:DISPO,interetsC:INTER};
 each(document.querySelectorAll("[data-chips]"),function(box){var n=box.getAttribute("data-chips"),h="";
- each(CH[n],function(v,i){var on=d[n].indexOf(v)>-1;h+='<label class="'+(on?'on':'')+'"><input type="checkbox" data-c="'+n+'" value="'+esc(v)+'"'+(on?' checked':'')+'>'+esc(v)+'</label>'});
+ var opts=CH[n].slice();each(d[n]||[],function(v){if(opts.indexOf(v)<0)opts.push(v)});each(opts,function(v,i){var on=d[n].indexOf(v)>-1;h+='<label class="'+(on?'on':'')+'"><input type="checkbox" data-c="'+n+'" value="'+esc(v)+'"'+(on?' checked':'')+'>'+esc(v)+'</label>'});
  box.innerHTML=h;
  box.addEventListener("change",function(e){var t=e.target,arr=d[n],v=t.value,ix=arr.indexOf(v);
   if(t.checked&&ix<0)arr.push(v);if(!t.checked&&ix>-1)arr.splice(ix,1);t.parentNode.className=t.checked?"on":"";update()})});
@@ -272,7 +321,7 @@ $("autoprof").addEventListener("click",function(){var t=trim(d.titre)||"conseill
 function lines(s){var o=[];each(String(s||"").split(/\n/),function(x){x=trim(x.replace(/^[-•*\s]+/,""));if(x)o.push(x)});return o}
 function filled(arr,keys){var o=[];each(arr,function(it){var ok=false;each(keys,function(k){if(trim(it[k]))ok=true});if(ok)o.push(it)});return o}
 function model(){var m={name:trim(trim(d.prenom)+" "+trim(d.nom)),titre:trim(d.titre),profil:trim(d.profil),contact:[],langues:[],info:d.info.slice(),qual:d.qualites.slice(),
- inter:trim(d.interets),comp:d.competences.concat(lines(d.autresComp)),form:filled(d.formation,["dates","diplome","ecole"]),exp:filled(d.experience,["dates","poste","entreprise","missions"])};
+ inter:d.interetsC.concat(trim(d.interets)?[trim(d.interets)]:[]).join(", "),dispo:d.dispo.slice(),activ:d.activites.slice(),comp:d.competences.concat(d.savoirFaire,lines(d.autresComp)),form:filled(d.formation,["dates","diplome","ecole"]),exp:filled(d.experience,["dates","poste","entreprise","missions"])};
  if(trim(d.tel))m.contact.push(["Tél.",trim(d.tel)]);if(trim(d.email))m.contact.push(["E-mail",trim(d.email)]);if(trim(d.adresse))m.contact.push(["Adresse",trim(d.adresse)]);
  if(trim(d.naissance))m.contact.push(["Née le",trim(d.naissance)]);if(trim(d.nationalite))m.contact.push(["Nationalité",trim(d.nationalite)]);
  if(trim(d.situation))m.contact.push(["Situation",trim(d.situation)]);if(trim(d.permis))m.contact.push(["Permis",trim(d.permis)]);
@@ -280,18 +329,20 @@ function model(){var m={name:trim(trim(d.prenom)+" "+trim(d.nom)),titre:trim(d.t
 
 /* preview */
 function preview(){var m=model(),s="",n="";
- if(!m.name&&!m.titre&&!m.contact.length&&!m.form.length&&!m.exp.length&&!m.comp.length&&!d.photo){$("preview").innerHTML='<div class="cv"><div class="empty" style="width:100%">Votre CV apparaîtra ici.<span class="ar">الـCV ديالك غادي يبان هنا.</span></div></div>';return}
+ if(!m.name&&!m.titre&&!m.contact.length&&!m.form.length&&!m.exp.length&&!m.comp.length&&!m.activ.length&&!d.photo){$("preview").innerHTML='<div class="cv"><div class="empty" style="width:100%">Votre CV apparaîtra ici.<span class="ar">الـCV ديالك غادي يبان هنا.</span></div></div>';return}
  if(d.photo)s+='<img class="ph" src="'+d.photo+'" alt="">';
  if(m.contact.length){s+='<h4>Contact</h4>';each(m.contact,function(c){s+='<p>'+esc(c[1])+'</p>'})}
  if(m.langues.length){s+='<h4>Langues</h4>';each(m.langues,function(c){s+='<p>'+esc(c)+'</p>'})}
  if(m.info.length){s+='<h4>Informatique</h4>';each(m.info,function(c){s+='<p>'+esc(c)+'</p>'})}
  if(m.qual.length){s+='<h4>Qualités</h4><p>'+esc(m.qual.join(", "))+'</p>'}
+ if(m.dispo.length){s+='<h4>Disponibilité</h4>';each(m.dispo,function(c){s+='<p>'+esc(c)+'</p>'})}
  if(m.inter){s+='<h4>Centres d\'intérêt</h4><p>'+esc(m.inter)+'</p>'}
  n+='<div class="nm">'+esc(m.name||"Prénom Nom")+'</div>';if(m.titre)n+='<div class="ti">'+esc(m.titre)+'</div>';
  if(m.profil)n+='<h5>Profil</h5><p>'+esc(m.profil)+'</p>';
  if(m.exp.length){n+='<h5>Expérience</h5>';each(m.exp,function(x){n+='<div class="e"><b>'+esc(x.poste)+'</b>'+(x.entreprise?' — '+esc(x.entreprise):'')+(x.dates?'<div class="gr">'+esc(x.dates)+'</div>':'');var L=lines(x.missions);if(L.length){n+='<ul>';each(L,function(l){n+='<li>'+esc(l)+'</li>'});n+='</ul>'}n+='</div>'})}
  if(m.form.length){n+='<h5>Formation</h5>';each(m.form,function(x){n+='<div class="e">'+(x.dates?'<div class="gr">'+esc(x.dates)+'</div>':'')+'<b>'+esc(x.diplome)+'</b>'+(x.ecole?'<div>'+esc(x.ecole)+'</div>':'')+'</div>'})}
  if(m.comp.length){n+='<h5>Compétences</h5><ul>';each(m.comp,function(c){n+='<li>'+esc(c)+'</li>'});n+='</ul>'}
+ if(m.activ.length){n+='<h5>Activités et bénévolat</h5><ul>';each(m.activ,function(c){n+='<li>'+esc(c)+'</li>'});n+='</ul>'}
  $("preview").innerHTML='<div class="cv"><div class="sd">'+s+'</div><div class="mn">'+n+'</div></div>'}
 function update(){save();preview()}
 
@@ -309,6 +360,7 @@ function build(sc){var J=window.jspdf.jsPDF,doc=new J({unit:"mm",format:"a4"}),m
  if(m.langues.length){sHead("Langues");each(m.langues,function(c){sText(c)})}
  if(m.info.length){sHead("Informatique");each(m.info,function(c){sText(c)})}
  if(m.qual.length){sHead("Qualités");sText(m.qual.join(", "))}
+ if(m.dispo.length){sHead("Disponibilité");each(m.dispo,function(c){sText(c)})}
  if(m.inter){sHead("Centres d'intérêt");sText(m.inter)}
  /* main */
  doc.setFont("helvetica","bold");doc.setTextColor(15,61,140);doc.setFontSize(24*sc);
@@ -323,6 +375,7 @@ function build(sc){var J=window.jspdf.jsPDF,doc=new J({unit:"mm",format:"a4"}),m
  if(m.exp.length){mHead("Expérience");each(m.exp,function(x){mText(trim((x.poste||"")+(x.entreprise?" - "+x.entreprise:"")),{bold:1,fs:10.5});if(x.dates)mText(x.dates,{grey:1,fs:9.3});each(lines(x.missions),function(l){mText(l,{bullet:1})});my+=2*sc})}
  if(m.form.length){mHead("Formation");each(m.form,function(x){if(x.dates)mText(x.dates,{grey:1,fs:9.3});if(x.diplome)mText(x.diplome,{bold:1,fs:10.5});if(x.ecole)mText(x.ecole);my+=2*sc})}
  if(m.comp.length){mHead("Compétences");each(m.comp,function(c){mText(c,{bullet:1})})}
+ if(m.activ.length){mHead("Activités et bénévolat");each(m.activ,function(c){mText(c,{bullet:1})})}
  return{doc:doc,h:Math.max(sy,my)}}
 function fname(){var n=clean(trim(d.prenom)+"-"+trim(d.nom)).replace(/[^A-Za-z0-9À-ÿ-]+/g,"-").replace(/^-+|-+$/g,"");return "CV"+(n?"-"+n:"")+".pdf"}
 function alertBox(t){var w=$("pdfwarn");w.innerHTML=t;w.style.display="block"}
@@ -335,6 +388,25 @@ $("mkpdf").addEventListener("click",function(){$("pdfwarn").style.display="none"
  try{var url=r.doc.output("bloburl");var a=$("pdflink");a.href=url;a.style.display="block"}catch(e){}
  try{r.doc.save(fname())}catch(e){}});
 $("doprint").addEventListener("click",function(){try{window.print()}catch(e){alertBox("Impression non disponible sur ce téléphone.")}});
+
+/* experience ideas */
+(function(){var box=$("expideas"),h="";each(EXPIDEAS,function(x,i){h+='<button type="button" class="btn g" data-idea="'+i+'" style="font-size:14px;padding:10px 12px">+ '+esc(x[0])+'</button>'});box.innerHTML=h;
+ box.addEventListener("click",function(e){var t=e.target;if(!t.getAttribute||t.getAttribute("data-idea")===null)return;var x=EXPIDEAS[+t.getAttribute("data-idea")];
+  d.experience.push({dates:"",poste:x[0],entreprise:x[1],missions:x[2]});renderList("experience");update();flash("Ajouté ✓ — تزادت. Modifiez les dates.")})})();
+
+/* sending */
+function letter(){var nm=trim(trim(d.prenom)+" "+trim(d.nom))||"............",ti=trim(d.titre);
+ return "Bonjour Madame, Monsieur,\n\nJe m'appelle "+nm+" et j'habite à "+(trim(d.adresse)||"Tanger")+". "+(ti?"Je souhaite postuler au poste de "+ti+".":"Je souhaite postuler à votre offre d'emploi.")+" Je parle couramment le français et la darija. Je suis sérieuse, ponctuelle et motivée, et je suis disponible immédiatement pour un poste en horaire de jour.\n\nVous trouverez mon CV en pièce jointe.\n\nJe reste à votre disposition pour un entretien"+(trim(d.tel)?" au "+trim(d.tel):"")+".\n\nCordialement,\n"+nm}
+function subj(){var nm=trim(trim(d.prenom)+" "+trim(d.nom)),ti=trim(d.titre);return "Candidature"+(ti?" - "+ti:"")+(nm?" - "+nm:"")}
+function sendWarn(t){var w=$("sendwarn");w.innerHTML=t;w.style.display=t?"block":"none"}
+$("sendmail").addEventListener("click",function(){sendWarn("");var to=trim(d.sendTo);
+ if(to&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){sendWarn("L'adresse e-mail de l'entreprise n'est pas correcte.<span class='ar'>الإيميل ديال الشركة ماشي صحيح.</span>");return}
+ location.href="mailto:"+encodeURIComponent(to).replace(/%40/g,"@")+"?subject="+encodeURIComponent(subj())+"&body="+encodeURIComponent(letter());
+ setTimeout(function(){sendWarn("Si rien ne s'ouvre : ouvrez Gmail, écrivez à l'entreprise et copiez le message de la page des offres (onglet « Message »).<span class='ar'>إلا ما تحل والو: حلي Gmail وكتبي للشركة، وكوبيي الميساج من صفحة العروض.</span>")},2500)});
+$("sendwa").addEventListener("click",function(){sendWarn("");var n=String(d.sendWa||"").replace(/[^0-9]/g,"");
+ if(n.indexOf("00")===0)n=n.slice(2);else if(n.charAt(0)==="0")n="212"+n.slice(1);
+ if(n.length<11){sendWarn("Écrivez le numéro WhatsApp de l'entreprise (ex. : 06 12 34 56 78).<span class='ar'>كتبي نمرة الواتساب ديال الشركة.</span>");return}
+ location.href="https://wa.me/"+n+"?text="+encodeURIComponent(letter())});
 
 /* backup */
 $("bkget").addEventListener("click",function(){$("backup").value=JSON.stringify(d);try{$("backup").select()}catch(e){}});
