@@ -40,7 +40,10 @@
       b[i].className = 'save' + (on ? ' on' : '');
     }
     var c = all('.savedcount');
-    for (i = 0; i < c.length; i++) c[i].innerHTML = shown;
+    for (i = 0; i < c.length; i++) {
+      c[i].innerHTML = shown;
+      if (c[i].className.indexOf('badge') > -1) c[i].className = 'badge savedcount' + (shown ? ' has' : '');
+    }
     if ($('saved-empty')) $('saved-empty').style.display = shown ? 'none' : 'block';
     if ($('saved-tools')) $('saved-tools').style.display = shown ? 'block' : 'none';
     var text = C.title + ' :\n\n' + lines.join('\n\n');
@@ -66,5 +69,14 @@
   };
 
   if (!ok && $('saved-empty')) $('saved-empty').innerHTML = C.nostore;
+  function tabs() {
+    var tj = $('tab-jobs'), ts = $('tab-saved'), onSaved = location.hash === '#mes-offres';
+    if (tj) tj.className = onSaved ? '' : 'on';
+    if (ts) ts.className = onSaved ? 'on' : '';
+  }
+  window.addEventListener('hashchange', tabs);
+  var tsl = $('tab-saved');
+  if (tsl) tsl.addEventListener('click', function () { setTimeout(tabs, 50); });
+  tabs();
   render();
 })();

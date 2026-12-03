@@ -26,18 +26,23 @@ SJ = {
         'empty': 'Aucune offre enregistrée pour le moment. Appuyez sur « ☆ Enregistrer cette offre » sous une offre pour la garder ici.',
         'copy': 'Copier la liste', 'wa': 'Envoyer la liste par WhatsApp', 'copied': 'Liste copiée !', 'copyFail': 'Sélectionnez le texte ci-dessous et copiez-le.',
         'nostore': 'Ce navigateur ne peut pas enregistrer (onglet privé ?). Ouvrez le site dans un onglet normal.', 'go': 'Voir mes offres enregistrées',
-        'tabJobs': 'Offres', 'tabCv': 'Mon CV', 'lang': 'fr'},
+        'tabJobs': 'Offres', 'tabCv': 'Mon CV', 'tabSaved': 'Enregistrées', 'lang': 'fr'},
  'dr': {'save': '☆ سجلي هاد العرض', 'saved': '★ تسجل — حيديه', 'title': 'العروض اللي سجلتي',
         'empty': 'ما سجلتي حتى عرض دابا. ضغطي على «☆ سجلي هاد العرض» تحت شي عرض باش يبقى هنا.',
         'copy': 'كوبيي اللائحة', 'wa': 'صيفطي اللائحة فالواتساب', 'copied': 'تكوبات!', 'copyFail': 'حددي النص اللي لتحت وكوبييه.',
         'nostore': 'هاد المتصفح ما يقدرش يسجل (صفحة Privée؟). حلي السيت فصفحة عادية.', 'go': 'شوفي العروض اللي سجلتي',
-        'tabJobs': 'العروض', 'tabCv': 'الـCV ديالي', 'lang': 'dr'}}
+        'tabJobs': 'العروض', 'tabCv': 'الـCV ديالي', 'tabSaved': 'اللي سجلتي', 'lang': 'dr'}}
 ICON_JOBS = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg>'
 ICON_CV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><circle cx="10.5" cy="11" r="1.8"/><path d="M8 16.5c.6-1.4 1.5-2 2.5-2s1.9.6 2.5 2M14.5 11h1.5M14.5 14h1.5"/></svg>'
+ICON_SAVED = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1z"/></svg>'
 def tabbar(L, active):
     t = SJ[L]; home = 'index.html' if L == 'fr' else 'dr.html'
-    return ('<nav class="tabs2"><a href="%s#offres"%s>%s<span>%s</span></a><a href="cv.html"%s>%s<span>%s</span></a></nav>'
+    return ('<nav class="tabs2">'
+            '<a href="%s#offres" id="tab-jobs"%s>%s<span>%s</span></a>'
+            '<a href="%s#mes-offres" id="tab-saved">%s<span>%s</span><i class="badge savedcount">0</i></a>'
+            '<a href="cv.html"%s>%s<span>%s</span></a></nav>'
             % (home, ' class="on"' if active == 'jobs' else '', ICON_JOBS, html.escape(t['tabJobs']),
+               home, ICON_SAVED, html.escape(t['tabSaved']),
                ' class="on"' if active == 'cv' else '', ICON_CV, html.escape(t['tabCv'])))
 EXTRA = {'fr': {'top': 'Haut de page', 'menu': 'Menu', 'close': 'Fermer', 'cnt': 'offres', 'cv': 'Créer mon CV', 'cvTab': 'Mon CV', 'cvSub': 'Photo, formation, langues… et téléchargez un CV PDF prêt à envoyer. Tout est facultatif.'},
          'dr': {'top': 'الفوق', 'menu': 'القائمة', 'close': 'سدي', 'cnt': 'عرض', 'cv': 'صاوبي الـCV ديالك', 'cvTab': 'الـCV', 'cvSub': 'التصويرة، القراية، اللغات… وتيليشارجي CV فـPDF واجد باش تصيفطيه. كلشي اختياري.'}}
