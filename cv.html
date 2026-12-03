@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f3d8c">
+<meta name="robots" content="noindex">
+<title>Créer mon CV</title>
+<style>
+*{-webkit-box-sizing:border-box;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f4f7fc;color:#111a2e;font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.5;padding-bottom:40px;overflow-x:hidden}
+a{color:#0f3d8c}
+h1{font-size:28px;margin:8px 0 0;line-height:1.2}
+h2{font-size:20px;margin:0 0 4px}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+.header{background:#0f3d8c;color:#fff;padding:12px 0 20px}
+.header p{color:#dbe6ff;margin:8px 0 0}
+.back{display:inline-block;background:#0a2b66;color:#fff;text-decoration:none;padding:10px 14px;border-radius:12px;font-weight:bold;font-size:15px}
+.ar{display:block;direction:rtl;text-align:right;font-size:15px;color:#55627e;font-family:Tahoma,"Noto Sans Arabic",Arial,sans-serif}
+.header .ar{color:#cddbff;margin-top:6px}
+.box{background:#fff;border:1px solid #dde4f1;border-radius:16px;padding:16px;margin-top:16px}
+.box h2 .n{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:15px;background:#0f3d8c;color:#fff;font-size:15px;margin-right:6px}
+.opt{font-size:13px;color:#16a079;font-weight:bold}
+label{display:block;font-weight:bold;font-size:15px;margin:14px 0 4px}
+label .ar{font-weight:normal;font-size:14px}
+input[type=text],input[type=tel],input[type=email],textarea,select{width:100%;font-family:inherit;font-size:16px;padding:12px;border:1px solid #cfd8ea;border-radius:12px;background:#fff;color:#111a2e;-webkit-appearance:none}
+textarea{min-height:90px}
+input:focus,textarea:focus,select:focus{outline:3px solid #16a079;outline-offset:1px}
+.row2{margin:0 -6px}.row2:after{content:"";display:table;clear:both}
+.row2 .c{float:left;width:50%;padding:0 6px}
+@media(max-width:520px){.row2 .c{float:none;width:100%}}
+.btn{display:inline-block;font-family:inherit;font-size:16px;font-weight:bold;padding:13px 16px;border-radius:12px;border:0;background:#16a079;color:#fff;text-decoration:none;cursor:pointer;-webkit-appearance:none;margin:6px 6px 0 0}
+.btn.b{background:#0f3d8c}.btn.g{background:#fff;color:#0f3d8c;border:1px solid #cfd8ea}.btn.r{background:#fff;color:#b3261e;border:1px solid #f0c4c0}
+.btn.big{display:block;width:100%;margin:10px 0 0;padding:16px;font-size:18px}
+.item{border:1px solid #dde4f1;border-radius:14px;padding:4px 12px 12px;margin-top:12px;background:#f9fbff}
+.item .rm{float:right;margin-top:10px;padding:8px 12px;font-size:14px}
+.chips label{display:inline-block;font-weight:normal;margin:6px 6px 0 0;padding:9px 12px;border:1px solid #cfd8ea;border-radius:20px;background:#fff;font-size:15px;cursor:pointer}
+.chips input{margin:0 6px 0 0;vertical-align:middle}
+.chips label.on{background:#e3f6ef;border-color:#16a079}
+.tip{background:#eef4ff;border-radius:12px;padding:10px 12px;font-size:14px;color:#2b3a5c;margin-top:10px}
+.photo{overflow:hidden}
+.photo img{float:left;width:96px;height:128px;object-fit:cover;border-radius:10px;border:1px solid #dde4f1;margin:0 14px 8px 0;background:#eef2f8}
+.status{position:fixed;left:50%;bottom:14px;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:#111a2e;color:#fff;padding:8px 16px;border-radius:20px;font-size:14px;z-index:30;opacity:0;-webkit-transition:opacity .3s;transition:opacity .3s}
+.status.show{opacity:.92}
+.warn{background:#fff4e0;border:1px solid #f2c77a;color:#3b2a00;border-radius:12px;padding:10px 12px;margin-top:10px;display:none}
+#pdflink{display:none;margin-top:10px;font-weight:bold}
+/* preview (also used for printing) */
+.cv{background:#fff;margin-top:16px;border:1px solid #dde4f1;border-radius:6px;overflow:hidden;display:-webkit-box;display:-webkit-flex;display:flex;font-size:12px;line-height:1.4;color:#1d2433}
+.cv .sd{width:34%;background:#0f3d8c;color:#dbe6ff;padding:14px 10px}
+.cv .mn{width:66%;padding:16px 14px}
+.cv .ph{display:block;width:70%;margin:0 auto 12px;border:3px solid #fff;border-radius:4px}
+.cv h4{color:#fff;font-size:12px;margin:12px 0 4px;border-bottom:1px solid #4d6fb3;padding-bottom:2px;text-transform:uppercase}
+.cv h5{color:#0f3d8c;font-size:13px;margin:12px 0 4px;border-bottom:1px solid #dde4f1;padding-bottom:2px;text-transform:uppercase}
+.cv .nm{font-size:22px;font-weight:bold;color:#0f3d8c;line-height:1.1}
+.cv .ti{color:#16a079;font-weight:bold;font-size:13px;margin-top:3px}
+.cv p{margin:0 0 4px}
+.cv ul{margin:0;padding-left:16px}
+.cv .gr{color:#6b768f}
+.cv .e{margin-bottom:6px}
+.empty{color:#6b768f;text-align:center;padding:20px}
+@media print{
+ @page{size:A4;margin:0}
+ body{background:#fff;padding:0}
+ .noprint,.header,.status{display:none!important}
+ .wrap{max-width:none;padding:0}
+ .cv{margin:0;border:0;border-radius:0;min-height:297mm;font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .cv .sd{padding:12mm 6mm}.cv .mn{padding:14mm 10mm}
+}
+</style>
+</head>
+<body>
+<div class="header">
+ <div class="wrap">
+  <a class="back" href="index.html">&larr; Offres d'emploi</a>
+  <h1>Créer mon CV</h1>
+  <p>Remplissez ce que vous voulez : <b>tout est facultatif</b>. Le CV s'adapte et les rubriques vides n'apparaissent pas. Vos informations sont enregistrées sur ce téléphone uniquement.</p>
+  <span class="ar">عمّري غير اللي بغيتي: كلشي اختياري. الـCV كيتصاوب بوحدو، والخانات الخاوية ما كيبانوش. المعلومات ديالك كيتسجلو غير فهاد التيليفون.</span>
+ </div>
+</div>
+
+<div class="wrap noprint">
+ <div class="tip">Écrivez le CV <b>en français</b> (lettres latines). Un CV d'une page, en français, avec une photo, c'est ce que demandent les recruteurs au Maroc.<span class="ar">كتبي الـCV بالفرنسية (بالحروف اللاتينية). صفحة وحدة بالفرنسية مع تصويرة، هادا هو اللي كيطلبو الشركات فالمغرب.</span></div>
+ <div class="warn" id="storewarn">Ce navigateur ne peut pas enregistrer (mode privé ?). Ouvrez le site dans Safari ou Chrome normal.<span class="ar">هاد المتصفح ما يقدرش يسجل. حلي السيت فـSafari ولا Chrome عادي.</span></div>
+
+ <div class="box">
+  <h2><span class="n">1</span>Photo <span class="opt">facultatif</span></h2>
+  <span class="ar">تصويرة واضحة، الوجه باين، الخلفية فاتحة، لبسة محترمة. ماشي سيلفي.</span>
+  <div class="photo" style="margin-top:10px"><img id="phimg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==">
+   <label class="btn b" style="margin:0 6px 6px 0;font-size:15px">Choisir une photo<input id="phfile" type="file" accept="image/*" style="display:none"></label><br>
+   <button class="btn g" type="button" id="phrot">Tourner ↻</button>
+   <button class="btn r" type="button" id="phdel">Supprimer</button>
+  </div>
+ </div>
+
+ <div class="box">
+  <h2><span class="n">2</span>Informations personnelles</h2>
+  <span class="ar">المعلومات الشخصية</span>
+  <div class="row2">
+   <div class="c"><label>Prénom <span class="ar">السمية</span></label><input type="text" data-f="prenom" autocomplete="given-name"></div>
+   <div class="c"><label>Nom <span class="ar">النسب</span></label><input type="text" data-f="nom" autocomplete="family-name"></div>
+  </div>
+  <label>Poste recherché <span class="ar">الخدمة اللي باغية (مثلا: Conseillère clientèle)</span></label>
+  <input type="text" data-f="titre" list="titres" placeholder="Ex. : Conseillère clientèle / Assistante administrative">
+  <datalist id="titres"><option value="Conseillère clientèle francophone"><option value="Téléconseillère"><option value="Assistante administrative"><option value="Hôtesse d'accueil / Réceptionniste"><option value="Secrétaire médicale"><option value="Conseillère de vente"><option value="Agent de saisie"><option value="Assistante maternelle"></datalist>
+  <div class="row2">
+   <div class="c"><label>Téléphone <span class="ar">رقم التيليفون</span></label><input type="tel" data-f="tel" placeholder="06 .. .. .. .."></div>
+   <div class="c"><label>E-mail <span class="ar">الإيميل</span></label><input type="email" data-f="email" autocapitalize="off"></div>
+  </div>
+  <label>Ville / quartier <span class="ar">المدينة / الحومة</span></label><input type="text" data-f="adresse" placeholder="Tanger">
+  <div class="row2">
+   <div class="c"><label>Date de naissance <span class="opt">facultatif</span><span class="ar">تاريخ الازدياد</span></label><input type="text" data-f="naissance" placeholder="jj/mm/aaaa"></div>
+   <div class="c"><label>Nationalité <span class="opt">facultatif</span><span class="ar">الجنسية</span></label><input type="text" data-f="nationalite" placeholder="Marocaine"></div>
+  </div>
+  <div class="row2">
+   <div class="c"><label>Situation familiale <span class="opt">facultatif</span><span class="ar">الحالة العائلية (ماشي ضروري)</span></label><input type="text" data-f="situation" placeholder="Célibataire"></div>
+   <div class="c"><label>Permis de conduire <span class="opt">facultatif</span><span class="ar">البيرمي</span></label><input type="text" data-f="permis" placeholder="Permis B"></div>
+  </div>
+ </div>
+
+ <div class="box">
+  <h2><span class="n">3</span>Profil <span class="opt">facultatif</span></h2>
+  <span class="ar">جوج ولا ثلاثة ديال الجمل عليك. إلا ما عرفتيش، ضغطي على «Écrire pour moi».</span>
+  <textarea data-f="profil" placeholder="Quelques phrases sur vous…"></textarea>
+  <button class="btn g" type="button" id="autoprof">Écrire pour moi ✎</button>
+ </div>
+
+ <div class="box">
+  <h2><span class="n">4</span>Formation <span class="opt">facultatif</span></h2>
+  <span class="ar">القراية: الباك، الفاك (حتى إلا ما كملتيش)، التكوينات.</span>
+  <div class="tip">Études non terminées ? Écrivez par exemple : « Études en Lettres françaises — 1re et 2e année validées ». C'est honnête et ça compte.<span class="ar">ما كملتيش الفاك؟ كتبي شحال من عام قريتي. هادشي مقبول وكيتحسب.</span></div>
+  <div id="formation"></div>
+  <button class="btn b" type="button" data-add="formation">+ Ajouter une formation</button>
+ </div>
+
+ <div class="box">
+  <h2><span class="n">5</span>Expérience <span class="opt">facultatif</span></h2>
+  <span class="ar">حتى إلا ما خدمتيش فشركة، هادشي كيتحسب: ستاج، عاونتي فحانوت ديال العائلة، دروس الدعم، جمعية، تطوع.</span>
+  <div class="tip">Pas d'expérience ? Laissez vide : le CV mettra en avant vos langues et vos compétences.<span class="ar">ما عندكش تجربة؟ خليها خاوية، الـCV غادي يبين اللغات والمهارات ديالك.</span></div>
+  <div id="experience"></div>
+  <button class="btn b" type="button" data-add="experience">+ Ajouter une expérience</button>
+ </div>
+
+ <div class="box">
+  <h2><span class="n">6</span>Langues</h2>
+  <span class="ar">اللغات والمستوى ديالك</span>
+  <div id="langues"></div>
+  <button class="btn b" type="button" data-add="langues">+ Ajouter une langue</button>
+ </div>
+
+ <div class="box">
+  <h2><span class="n">7</span>Compétences <span class="opt">facultatif</span></h2>
+  <span class="ar">ختاري اللي كتعرفي ديري</span>
+  <div class="chips" data-chips="competences"></div>
+  <label>Autres compétences <span class="ar">مهارات أخرى (وحدة فكل سطر)</span></label><textarea data-f="autresComp" style="min-height:60px"></textarea>
+  <h2 style="margin-top:18px">Informatique</h2><span class="ar">الإعلاميات</span>
+  <div class="chips" data-chips="info"></div>
+  <h2 style="margin-top:18px">Qualités</h2><span class="ar">الصفات ديالك</span>
+  <div class="chips" data-chips="qualites"></div>
+  <label>Centres d'intérêt <span class="opt">facultatif</span><span class="ar">الهوايات (مثلا: القراءة، الطبخ، الرياضة)</span></label><input type="text" data-f="interets" placeholder="Lecture, cuisine, marche…">
+ </div>
+
+ <div class="box">
+  <h2><span class="n">8</span>Mon CV</h2>
+  <span class="ar">شوفي الـCV ديالك وتيليشارجي الـPDF</span>
+  <button class="btn big" type="button" id="mkpdf">Télécharger le CV en PDF ⬇</button>
+  <a id="pdflink" href="#" target="_blank" rel="noopener">Le téléchargement ne démarre pas ? Appuyez ici pour ouvrir le PDF.<span class="ar">إلا ما تيليشارجاش، ضغطي هنا</span></a>
+  <div class="warn" id="pdfwarn"></div>
+  <button class="btn g" type="button" id="doprint">Autre méthode : Imprimer → Enregistrer en PDF</button>
+ </div>
+</div>
+
+<div class="wrap"><div id="preview"></div></div>
+
+<div class="wrap noprint">
+ <div class="box">
+  <h2>Sauvegarde</h2>
+  <span class="ar">باش تنقلي المعلومات لتيليفون آخر: كوبيي الكود، ولصقيه فالتيليفون الآخر.</span>
+  <textarea id="backup" style="min-height:70px;font-size:13px" placeholder="Code de sauvegarde"></textarea>
+  <button class="btn g" type="button" id="bkget">Afficher mon code</button>
+  <button class="btn g" type="button" id="bkset">Charger ce code</button>
+  <button class="btn r" type="button" id="wipe">Tout effacer</button>
+ </div>
+</div>
+<div class="status" id="status">Enregistré ✓</div>
+
+<script src="jspdf.umd.min.js"></script>
+<script>
+(function(){
+var KEY='cv_tanger_v1';
+var COMP=["Accueil et orientation des clients","Communication orale en français","Réception et gestion des appels","Saisie de données","Classement et archivage","Gestion des rendez-vous","Vente et conseil client","Encaissement / caisse","Rédaction de courriers simples","Travail en équipe","Gestion des réclamations"];
+var INFO=["Microsoft Word","Microsoft Excel (bases)","Internet et e-mail","PowerPoint (bases)","Saisie rapide au clavier","Réseaux sociaux"];
+var QUAL=["Sérieuse","Ponctuelle","Souriante","Organisée","Motivée","Patiente","Dynamique","Honnête","Polie","Apprend vite"];
+var LEVELS=["Langue maternelle","Courant","Bon niveau","Intermédiaire","Notions"];
+var LISTS={
+ formation:[["dates","Année(s)","العام","Ex. : 2022 – 2024"],["diplome","Diplôme / études","الديبلوم ولا شنو قريتي","Ex. : Études en Lettres françaises (2 années validées)"],["ecole","Établissement, ville","المؤسسة والمدينة","Ex. : Faculté des Lettres et Sciences Humaines, Tanger"]],
+ experience:[["dates","Dates","التاريخ","Ex. : Été 2024 / 2023 – 2025"],["poste","Poste","الخدمة","Ex. : Vendeuse, Aide administrative, Cours de soutien"],["entreprise","Entreprise / lieu","الشركة ولا البلاصة","Ex. : Commerce familial, Tanger"],["missions","Ce que vous faisiez (une ligne par tâche)","شنو كنتي كديري (كل حاجة فسطر)","Accueil des clients\nEncaissement\nRangement du magasin"]],
+ langues:[["nom","Langue","اللغة",""],["niveau","Niveau","المستوى",""]]
+};
+function blank(){return{photo:"",prenom:"",nom:"",titre:"",tel:"",email:"",adresse:"",naissance:"",nationalite:"",situation:"",permis:"",profil:"",autresComp:"",interets:"",
+ formation:[{dates:"",diplome:"",ecole:""}],experience:[],
+ langues:[{nom:"Arabe",niveau:"Langue maternelle"},{nom:"Darija",niveau:"Langue maternelle"},{nom:"Français",niveau:"Courant"},{nom:"Anglais",niveau:"Notions"}],
+ competences:[],info:[],qualites:[]};}
+var d=blank(),canStore=true;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function trim(s){return String(s||"").replace(/^\s+|\s+$/g,"")}
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r),b=blank(),k;for(k in b){if(o[k]!==undefined)b[k]=o[k]}d=b}}catch(e){canStore=false}}
+var stT,shT;
+function save(){clearTimeout(stT);stT=setTimeout(function(){
+ try{localStorage.setItem(KEY,JSON.stringify(d));flash("Enregistré ✓ — تسجل")}catch(e){
+  try{var c=JSON.parse(JSON.stringify(d));c.photo="";localStorage.setItem(KEY,JSON.stringify(c));flash("Enregistré sans la photo (mémoire pleine)")}catch(e2){$("storewarn").style.display="block"}}
+},400)}
+function flash(t){var s=$("status");s.innerHTML=esc(t);s.className="status show";clearTimeout(shT);shT=setTimeout(function(){s.className="status"},1400)}
+try{localStorage.setItem("__t","1");localStorage.removeItem("__t")}catch(e){canStore=false}
+if(!canStore)$("storewarn").style.display="block";
+load();
+
+/* simple fields */
+var F=document.querySelectorAll("[data-f]");
+function each(list,fn){for(var i=0;i<list.length;i++)fn(list[i],i)}
+each(F,function(el){el.value=d[el.getAttribute("data-f")]||"";
+ var h=function(){d[el.getAttribute("data-f")]=el.value;update()};el.addEventListener("input",h);el.addEventListener("change",h)});
+
+/* repeatable lists */
+function renderList(name){var box=$(name),h="";
+ each(d[name],function(it,i){h+='<div class="item"><button type="button" class="btn r rm" data-rm="'+name+'" data-i="'+i+'">✕ Retirer</button>';
+  each(LISTS[name],function(f){var v=esc(it[f[0]]);
+   h+='<label>'+f[1]+' <span class="ar">'+f[2]+'</span></label>';
+   if(f[0]==="missions")h+='<textarea data-l="'+name+'" data-i="'+i+'" data-k="missions" placeholder="'+esc(f[3])+'">'+v+'</textarea>';
+   else if(f[0]==="niveau"){h+='<select data-l="'+name+'" data-i="'+i+'" data-k="niveau">';each(LEVELS,function(l){h+='<option'+(l===it.niveau?' selected':'')+'>'+l+'</option>'});h+='</select>'}
+   else h+='<input type="text" data-l="'+name+'" data-i="'+i+'" data-k="'+f[0]+'" value="'+v+'" placeholder="'+esc(f[3])+'">'});
+  h+='</div>'});
+ box.innerHTML=h}
+each(["formation","experience","langues"],function(n){renderList(n);
+ var box=$(n),h=function(e){var t=e.target,l=t.getAttribute("data-l");if(!l)return;d[l][+t.getAttribute("data-i")][t.getAttribute("data-k")]=t.value;update()};
+ box.addEventListener("input",h);box.addEventListener("change",h);
+ box.addEventListener("click",function(e){var t=e.target;if(!t.getAttribute||!t.getAttribute("data-rm"))return;d[n].splice(+t.getAttribute("data-i"),1);renderList(n);update()})});
+each(document.querySelectorAll("[data-add]"),function(b){b.addEventListener("click",function(){var n=b.getAttribute("data-add"),o={};
+ each(LISTS[n],function(f){o[f[0]]=f[0]==="niveau"?"Intermédiaire":""});d[n].push(o);renderList(n);update()})});
+
+/* chips */
+var CH={competences:COMP,info:INFO,qualites:QUAL};
+each(document.querySelectorAll("[data-chips]"),function(box){var n=box.getAttribute("data-chips"),h="";
+ each(CH[n],function(v,i){var on=d[n].indexOf(v)>-1;h+='<label class="'+(on?'on':'')+'"><input type="checkbox" data-c="'+n+'" value="'+esc(v)+'"'+(on?' checked':'')+'>'+esc(v)+'</label>'});
+ box.innerHTML=h;
+ box.addEventListener("change",function(e){var t=e.target,arr=d[n],v=t.value,ix=arr.indexOf(v);
+  if(t.checked&&ix<0)arr.push(v);if(!t.checked&&ix>-1)arr.splice(ix,1);t.parentNode.className=t.checked?"on":"";update()})});
+
+/* photo */
+function showPhoto(){$("phimg").src=d.photo||"data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="}
+function toJpeg(img,rot){var W=360,H=480,c=document.createElement("canvas"),x=c.getContext("2d"),iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+ c.width=W;c.height=H;x.fillStyle="#fff";x.fillRect(0,0,W,H);
+ if(rot){x.translate(W/2,H/2);x.rotate(Math.PI/2);var t=iw;iw=ih;ih=t;}
+ var s=Math.max(W/iw,H/ih),dw=iw*s,dh=ih*s;
+ if(rot)x.drawImage(img,-dh/2,-dw/2,dh,dw);else x.drawImage(img,(W-dw)/2,(H-dh)/2*0.6,dw,dh);
+ return c.toDataURL("image/jpeg",0.85)}
+$("phfile").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){var img=new Image();img.onload=function(){try{d.photo=toJpeg(img,false);showPhoto();update()}catch(e){alertBox("Photo non lisible. Essayez une autre photo.")}};img.onerror=function(){alertBox("Format de photo non pris en charge. Essayez une photo JPG.")};img.src=r.result};
+ r.readAsDataURL(f);this.value=""});
+$("phrot").addEventListener("click",function(){if(!d.photo)return;var img=new Image();img.onload=function(){d.photo=toJpeg(img,true);showPhoto();update()};img.src=d.photo});
+$("phdel").addEventListener("click",function(){d.photo="";showPhoto();update()});
+
+/* auto profile */
+$("autoprof").addEventListener("click",function(){var t=trim(d.titre)||"conseillère clientèle ou assistante administrative";
+ var langs=[];each(d.langues,function(l){if(trim(l.nom)&&l.niveau!=="Notions")langs.push(trim(l.nom).toLowerCase())});
+ var lt=langs.length?(langs.length>1?langs.slice(0,-1).join(", ")+" et "+langs[langs.length-1]:langs[0]):"le français et la darija";
+ d.profil="Jeune femme sérieuse et motivée, je parle couramment "+lt+". Je recherche un poste de "+t+" à Tanger. Souriante, organisée et ponctuelle, j'aime le contact avec les clients et j'apprends vite.";
+ var el=document.querySelector('[data-f="profil"]');el.value=d.profil;update()});
+
+/* helpers */
+function lines(s){var o=[];each(String(s||"").split(/\n/),function(x){x=trim(x.replace(/^[-•*\s]+/,""));if(x)o.push(x)});return o}
+function filled(arr,keys){var o=[];each(arr,function(it){var ok=false;each(keys,function(k){if(trim(it[k]))ok=true});if(ok)o.push(it)});return o}
+function model(){var m={name:trim(trim(d.prenom)+" "+trim(d.nom)),titre:trim(d.titre),profil:trim(d.profil),contact:[],langues:[],info:d.info.slice(),qual:d.qualites.slice(),
+ inter:trim(d.interets),comp:d.competences.concat(lines(d.autresComp)),form:filled(d.formation,["dates","diplome","ecole"]),exp:filled(d.experience,["dates","poste","entreprise","missions"])};
+ if(trim(d.tel))m.contact.push(["Tél.",trim(d.tel)]);if(trim(d.email))m.contact.push(["E-mail",trim(d.email)]);if(trim(d.adresse))m.contact.push(["Adresse",trim(d.adresse)]);
+ if(trim(d.naissance))m.contact.push(["Née le",trim(d.naissance)]);if(trim(d.nationalite))m.contact.push(["Nationalité",trim(d.nationalite)]);
+ if(trim(d.situation))m.contact.push(["Situation",trim(d.situation)]);if(trim(d.permis))m.contact.push(["Permis",trim(d.permis)]);
+ each(d.langues,function(l){if(trim(l.nom))m.langues.push(trim(l.nom)+" : "+(l.niveau||""))});return m}
+
+/* preview */
+function preview(){var m=model(),s="",n="";
+ if(!m.name&&!m.titre&&!m.contact.length&&!m.form.length&&!m.exp.length&&!m.comp.length&&!d.photo){$("preview").innerHTML='<div class="cv"><div class="empty" style="width:100%">Votre CV apparaîtra ici.<span class="ar">الـCV ديالك غادي يبان هنا.</span></div></div>';return}
+ if(d.photo)s+='<img class="ph" src="'+d.photo+'" alt="">';
+ if(m.contact.length){s+='<h4>Contact</h4>';each(m.contact,function(c){s+='<p>'+esc(c[1])+'</p>'})}
+ if(m.langues.length){s+='<h4>Langues</h4>';each(m.langues,function(c){s+='<p>'+esc(c)+'</p>'})}
+ if(m.info.length){s+='<h4>Informatique</h4>';each(m.info,function(c){s+='<p>'+esc(c)+'</p>'})}
+ if(m.qual.length){s+='<h4>Qualités</h4><p>'+esc(m.qual.join(", "))+'</p>'}
+ if(m.inter){s+='<h4>Centres d\'intérêt</h4><p>'+esc(m.inter)+'</p>'}
+ n+='<div class="nm">'+esc(m.name||"Prénom Nom")+'</div>';if(m.titre)n+='<div class="ti">'+esc(m.titre)+'</div>';
+ if(m.profil)n+='<h5>Profil</h5><p>'+esc(m.profil)+'</p>';
+ if(m.exp.length){n+='<h5>Expérience</h5>';each(m.exp,function(x){n+='<div class="e"><b>'+esc(x.poste)+'</b>'+(x.entreprise?' — '+esc(x.entreprise):'')+(x.dates?'<div class="gr">'+esc(x.dates)+'</div>':'');var L=lines(x.missions);if(L.length){n+='<ul>';each(L,function(l){n+='<li>'+esc(l)+'</li>'});n+='</ul>'}n+='</div>'})}
+ if(m.form.length){n+='<h5>Formation</h5>';each(m.form,function(x){n+='<div class="e">'+(x.dates?'<div class="gr">'+esc(x.dates)+'</div>':'')+'<b>'+esc(x.diplome)+'</b>'+(x.ecole?'<div>'+esc(x.ecole)+'</div>':'')+'</div>'})}
+ if(m.comp.length){n+='<h5>Compétences</h5><ul>';each(m.comp,function(c){n+='<li>'+esc(c)+'</li>'});n+='</ul>'}
+ $("preview").innerHTML='<div class="cv"><div class="sd">'+s+'</div><div class="mn">'+n+'</div></div>'}
+function update(){save();preview()}
+
+/* PDF */
+function clean(s){return String(s||"").replace(/[‘’ʼ′]/g,"'").replace(/[“”]/g,'"').replace(/…/g,"...").replace(/[–—]/g,"-").replace(/[^\u0000-ÿŒœ€]/g,"")}
+function hasArabic(){return /[؀-ۿ]/.test(JSON.stringify(d).replace(/"photo":"[^"]*"/,""))}
+function build(sc){var J=window.jspdf.jsPDF,doc=new J({unit:"mm",format:"a4"}),m=model();
+ var LH=function(pt){return pt*0.3528*1.32};
+ var SW=70,sx=9,sw=SW-18,sy=12,mx=SW+9,mw=210-mx-11,my=17;
+ doc.setFillColor(15,61,140);doc.rect(0,0,SW,297,"F");
+ if(d.photo){try{doc.setFillColor(255,255,255);doc.rect(15,sy-1,40,52,"F");doc.addImage(d.photo,"JPEG",16,sy,38,50);sy+=58}catch(e){}}
+ function sHead(t){sy+=3*sc;doc.setFont("helvetica","bold");doc.setFontSize(10.5*sc);doc.setTextColor(255,255,255);doc.text(clean(t.toUpperCase()),sx,sy);sy+=1.6;doc.setDrawColor(90,125,190);doc.setLineWidth(0.3);doc.line(sx,sy,sx+sw,sy);sy+=LH(9.5*sc)}
+ function sText(t,bold){doc.setFont("helvetica",bold?"bold":"normal");doc.setFontSize(9.3*sc);doc.setTextColor(222,232,255);var L=doc.splitTextToSize(clean(t),sw);each(L,function(l){doc.text(l,sx,sy);sy+=LH(9.3*sc)});sy+=0.8*sc}
+ if(m.contact.length){sHead("Contact");each(m.contact,function(c){sText(c[1])})}
+ if(m.langues.length){sHead("Langues");each(m.langues,function(c){sText(c)})}
+ if(m.info.length){sHead("Informatique");each(m.info,function(c){sText(c)})}
+ if(m.qual.length){sHead("Qualités");sText(m.qual.join(", "))}
+ if(m.inter){sHead("Centres d'intérêt");sText(m.inter)}
+ /* main */
+ doc.setFont("helvetica","bold");doc.setTextColor(15,61,140);doc.setFontSize(24*sc);
+ each(doc.splitTextToSize(clean(m.name||" "),mw),function(l){doc.text(l,mx,my);my+=LH(24*sc)});
+ if(m.titre){doc.setFontSize(12.5*sc);doc.setTextColor(22,160,121);each(doc.splitTextToSize(clean(m.titre),mw),function(l){doc.text(l,mx,my);my+=LH(12.5*sc)})}
+ my+=1;
+ function mHead(t){my+=4*sc;doc.setFont("helvetica","bold");doc.setFontSize(12*sc);doc.setTextColor(15,61,140);doc.text(clean(t.toUpperCase()),mx,my);my+=1.8;doc.setDrawColor(210,220,238);doc.setLineWidth(0.4);doc.line(mx,my,mx+mw,my);my+=LH(10*sc)}
+ function mText(t,o){o=o||{};var fs=(o.fs||10)*sc,ind=o.bullet?4:0;doc.setFont("helvetica",o.bold?"bold":"normal");doc.setFontSize(fs);
+  if(o.grey)doc.setTextColor(110,120,145);else doc.setTextColor(29,36,51);
+  var L=doc.splitTextToSize(clean(t),mw-ind);each(L,function(l,i){if(o.bullet&&i===0){doc.setFillColor(22,160,121);doc.circle(mx+1.3,my-fs*0.12,0.75,"F")}doc.text(l,mx+ind,my);my+=LH(fs)})}
+ if(m.profil){mHead("Profil");mText(m.profil)}
+ if(m.exp.length){mHead("Expérience");each(m.exp,function(x){mText(trim((x.poste||"")+(x.entreprise?" - "+x.entreprise:"")),{bold:1,fs:10.5});if(x.dates)mText(x.dates,{grey:1,fs:9.3});each(lines(x.missions),function(l){mText(l,{bullet:1})});my+=2*sc})}
+ if(m.form.length){mHead("Formation");each(m.form,function(x){if(x.dates)mText(x.dates,{grey:1,fs:9.3});if(x.diplome)mText(x.diplome,{bold:1,fs:10.5});if(x.ecole)mText(x.ecole);my+=2*sc})}
+ if(m.comp.length){mHead("Compétences");each(m.comp,function(c){mText(c,{bullet:1})})}
+ return{doc:doc,h:Math.max(sy,my)}}
+function fname(){var n=clean(trim(d.prenom)+"-"+trim(d.nom)).replace(/[^A-Za-z0-9À-ÿ-]+/g,"-").replace(/^-+|-+$/g,"");return "CV"+(n?"-"+n:"")+".pdf"}
+function alertBox(t){var w=$("pdfwarn");w.innerHTML=t;w.style.display="block"}
+$("mkpdf").addEventListener("click",function(){$("pdfwarn").style.display="none";
+ if(!window.jspdf){alertBox("Le module PDF n'a pas chargé. Vérifiez la connexion et rechargez la page, ou utilisez « Autre méthode » ci-dessous.");return}
+ var r,sc=1;try{r=build(sc);while(r.h>288&&sc>0.66){sc-=0.04;r=build(sc)}}catch(e){alertBox("Erreur pendant la création du PDF. Utilisez « Autre méthode » ci-dessous.");return}
+ var msg="";if(r.h>290)msg+="Votre CV est un peu long : raccourcissez certaines lignes pour qu'il tienne sur une page.<br>";
+ if(hasArabic())msg+="Attention : les lettres arabes ne s'affichent pas dans le PDF. Écrivez en français.<span class='ar'>الحروف العربية ما كيبانوش فالـPDF، كتبي بالفرنسية.</span>";
+ if(msg)alertBox(msg);
+ try{var url=r.doc.output("bloburl");var a=$("pdflink");a.href=url;a.style.display="block"}catch(e){}
+ try{r.doc.save(fname())}catch(e){}});
+$("doprint").addEventListener("click",function(){try{window.print()}catch(e){alertBox("Impression non disponible sur ce téléphone.")}});
+
+/* backup */
+$("bkget").addEventListener("click",function(){$("backup").value=JSON.stringify(d);try{$("backup").select()}catch(e){}});
+$("bkset").addEventListener("click",function(){try{var o=JSON.parse($("backup").value),b=blank(),k;for(k in b){if(o[k]!==undefined)b[k]=o[k]}d=b;location.hash="";save();setTimeout(function(){location.reload()},500)}catch(e){flash("Code invalide")}});
+var wipeArm=false;
+$("wipe").addEventListener("click",function(){if(!wipeArm){wipeArm=true;this.innerHTML="Appuyez encore pour confirmer";var b=this;setTimeout(function(){wipeArm=false;b.innerHTML="Tout effacer"},4000);return}
+ try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+
+showPhoto();preview();
+})();
+</script>
+</body>
+</html>
