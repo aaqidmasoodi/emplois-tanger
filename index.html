@@ -2,132 +2,116 @@
 <html lang="fr" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f3d8c">
 <meta name="robots" content="noindex">
 <title>Emplois de jour à Tanger</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f4f7fc;--card:#fff;--ink:#111a2e;--mut:#55627e;--blue:#0f3d8c;--mint:#16a079;--warn:#9a5a00;--line:#dde4f1;--chip:#eaf0fb}
-@media(prefers-color-scheme:dark){:root{--bg:#0b1424;--card:#13213a;--ink:#e8eefb;--mut:#a7b4cf;--line:#25365a;--chip:#1b2c4d;--warn:#ffc46b}}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-[dir=rtl] body{font-family:"Noto Sans Arabic",Inter,system-ui,sans-serif;font-size:17px}
-h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
-h1,h2{font-family:"Reem Kufi","Noto Sans Arabic",sans-serif}
-h1{font-size:clamp(28px,7vw,44px)}h2{font-size:clamp(23px,5vw,30px);margin-bottom:12px}h3{font-size:18px}
-a{color:var(--blue)}@media(prefers-color-scheme:dark){a{color:#8fb1ff}}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-header{background:var(--blue);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 22px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
-.logo{font:700 17px "Reem Kufi",sans-serif;opacity:.9}
-.burger{width:44px;height:44px;border:0;border-radius:12px;background:#0a2b66;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}.burger svg{width:24px;height:24px;stroke:#fff;stroke-width:2.2;fill:none}
-.scrim{position:fixed;inset:0;background:#0007;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}.scrim.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(84vw,340px);background:var(--card);z-index:21;transform:translateX(-105%);transition:transform .22s;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 24px;box-shadow:4px 0 30px #0004}[dir=rtl] .drawer{transform:translateX(105%)}.drawer.open{transform:none!important}
-.drawer .dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.drawer .dh b{font:700 20px "Reem Kufi","Noto Sans Arabic",sans-serif;color:var(--blue)}
-.drawer .x{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--ink);font-size:22px;cursor:pointer}
-.drawer h4{margin:16px 0 6px;font-size:13px;color:var(--mut);font-weight:600}
-.drawer .it{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:0 12px;border:0;border-radius:12px;background:none;color:var(--ink);font:500 16px Inter,"Noto Sans Arabic",sans-serif;text-align:start;cursor:pointer;text-decoration:none}
-.drawer .it:hover,.drawer .it.on{background:var(--chip)}.drawer .it small{background:var(--chip);border-radius:10px;padding:1px 8px;font-size:13px;color:var(--mut)}
-.drawer .lg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.drawer .lg button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font:600 15px Inter,"Noto Sans Arabic",sans-serif;cursor:pointer}.drawer .lg button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
-@media(prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
-.lang{display:flex;background:#0a2b66;border-radius:22px;padding:3px}
-.lang button{font:600 15px Inter,"Noto Sans Arabic",sans-serif;border:0;background:none;color:#cfdcff;min-height:40px;padding:0 14px;border-radius:20px;cursor:pointer}
-.lang button[aria-pressed=true]{background:#fff;color:var(--blue)}
-header p{margin:10px 0 0;color:#dbe6ff;max-width:60ch}
-.ribbon{margin-top:18px}
-.bar{position:relative;height:32px;border-radius:8px;background:#0a2b66;overflow:hidden}
-.day{position:absolute;top:0;bottom:0;left:33.3%;width:45.8%;background:linear-gradient(90deg,#ffd77a,#fff1c4);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#3b2a00;font-weight:600;font-size:13px;white-space:nowrap}
-[dir=rtl] .day{left:auto;right:33.3%}
-.ticks{display:flex;justify-content:space-between;font-size:12px;color:#b8c9f0;margin-top:3px;direction:ltr}
-.filters{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
-.filters input{width:100%;font:16px Inter,"Noto Sans Arabic",sans-serif;padding:10px 14px;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.chips::-webkit-scrollbar{display:none}
-.f{flex:none;font:500 14px Inter,"Noto Sans Arabic",sans-serif;min-height:42px;padding:0 14px;border-radius:21px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
-.f[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.f.tog[aria-pressed=true]{background:var(--mint);border-color:var(--mint)}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
-section{padding:22px 0}
-.count{font-size:14px;color:var(--mut);margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
-.job{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px #0f3d8c10}
-.who{font-size:14px;color:var(--mut)}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:13px;padding:3px 10px;border-radius:12px;background:var(--chip);white-space:nowrap}
-.tag.ok{background:#16a07922;color:#0b7457}@media(prefers-color-scheme:dark){.tag.ok{color:#6ee0b6}}
-.tag.st{background:#f2a20022;color:var(--warn)}
-.job p{margin:0;font-size:15px;color:var(--mut)}
-.go{margin-top:auto;padding-top:6px;display:flex;gap:8px}
-.btn{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 14px;border-radius:12px;background:var(--mint);color:#fff!important;text-decoration:none;font-weight:600;font-size:16px}
-.btn.alt{flex:0 0 auto;background:transparent;color:var(--blue)!important;border:1px solid var(--line)}
-.empty{padding:30px;text-align:center;color:var(--mut)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
-.board{display:block;text-decoration:none;color:inherit!important;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
-.board b{color:var(--blue)}@media(prefers-color-scheme:dark){.board b{color:#8fb1ff}}
-.board span{display:block;font-size:14px;color:var(--mut);margin-top:3px}
-ul.t{padding-inline-start:20px;margin:0}ul.t li{margin-bottom:10px}
+<style>*{-webkit-box-sizing:border-box;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f4f7fc;color:#111a2e;font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.55;padding-bottom:70px;word-wrap:break-word}
+.rtl{font-size:17px;text-align:right}
+a{color:#0f3d8c}
+h1,h2,h3{margin:0;line-height:1.2}
+h1{font-size:28px;margin-top:6px}
+h2{font-size:22px;margin:0 0 12px}
+h2 small{font-size:14px;color:#55627e;font-weight:normal}
+h3{font-size:18px}
+.mt{margin-top:24px}
+.center{text-align:center}
+.wrap{max-width:1000px;margin:0 auto;padding:0 14px}
+.header{background:#0f3d8c;color:#fff;padding:12px 0 20px}
+.header p{color:#dbe6ff;margin:10px 0 0}
+.topbar{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center}
+.logo{font-weight:bold;font-size:17px;-webkit-box-flex:1;-webkit-flex:1;flex:1;margin:0 12px}
+.burger{display:block;width:46px;height:46px;background:#0a2b66;border-radius:12px;padding:13px 11px}
+.burger span{display:block;height:3px;background:#fff;border-radius:2px;margin-bottom:5px}
+.burger span:last-child{margin-bottom:0}
+.langbtn{display:inline-block;background:#fff;color:#0f3d8c;font-weight:bold;padding:11px 16px;border-radius:23px;text-decoration:none;font-size:15px;white-space:nowrap}
+.day{display:inline-block;margin-top:14px;background:#ffe9a8;color:#3b2a00;font-weight:bold;font-size:14px;padding:8px 14px;border-radius:10px}
+.sec{padding:22px 0 6px}
+.chips{white-space:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 0 8px;margin:0 -14px;padding-left:14px;padding-right:14px}
+.f{display:inline-block;margin-right:6px;padding:10px 14px;border-radius:22px;border:1px solid #dde4f1;background:#fff;color:#111a2e;text-decoration:none;font-size:15px}
+.rtl .f{margin-right:0;margin-left:6px}
+.f small{color:#55627e}
+.count,.note{font-size:14px;color:#55627e;margin:0 0 12px}
+.cat{padding-top:14px}
+.grid{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -6px}
+.job,.board{width:100%;margin:0 6px 12px;background:#fff;border:1px solid #dde4f1;border-radius:16px;padding:16px}
+@media (min-width:700px){.job,.board{width:-webkit-calc(50% - 12px);width:calc(50% - 12px)}}
+@media (min-width:1000px){.job,.board{width:-webkit-calc(33.33% - 12px);width:calc(33.33% - 12px)}}
+.job h3,.job .who{text-align:left}
+.who{font-size:14px;color:#55627e;margin:4px 0 8px}
+.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:12px;background:#eaf0fb;margin:0 4px 6px 0}
+.rtl .tag{margin:0 0 6px 4px}
+.tag.ok{background:#dcf3ea;color:#0b7457}
+.tag.st{background:#fdefd2;color:#8a5200}
+.job p{margin:4px 0 12px;font-size:15px;color:#3d4966}
+.btn{display:block;text-align:center;padding:13px 14px;border-radius:12px;background:#16a079;color:#fff;text-decoration:none;font-weight:bold;font-size:16px;margin-bottom:8px}
+.btn.alt{background:#fff;color:#0f3d8c;border:1px solid #dde4f1}
+.board{display:block;text-decoration:none;color:#111a2e}
+.board b{color:#0f3d8c}
+.board span{display:block;font-size:14px;color:#55627e;margin-top:3px}
+.panel{background:#fff;border:1px solid #dde4f1;border-radius:16px;padding:16px}
+.panel ul{margin:0;padding-left:20px}
+.rtl .panel ul{padding-left:0;padding-right:20px}
+.panel li{margin-bottom:10px}
 .warnbox{background:#fff4e0;color:#3b2a00;border:1px solid #f2c77a;border-radius:14px;padding:14px;margin-top:14px}
-pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font:15px/1.55 Inter,sans-serif;direction:ltr;text-align:left;margin:0}
-.copy{width:100%;font:600 16px Inter,"Noto Sans Arabic",sans-serif;min-height:48px;border-radius:12px;border:0;background:var(--blue);color:#fff;cursor:pointer;margin-top:10px}
-.note{font-size:13px;color:var(--mut)}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;text-decoration:none;color:var(--mut)!important;font-size:12px;font-weight:600}
-nav.tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
-nav.tabs a.on{color:var(--blue)!important}@media(prefers-color-scheme:dark){nav.tabs a.on{color:#8fb1ff!important}}
-@media(min-width:900px){nav.tabs{left:50%;right:auto;transform:translateX(-50%);bottom:14px;width:520px;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px #0003}body{padding-bottom:100px}}
-@media(prefers-reduced-motion:no-preference){.job{transition:transform .15s}.job:active{transform:scale(.99)}}
+textarea{width:100%;font-family:inherit;font-size:16px;line-height:1.5;padding:12px;border:1px solid #dde4f1;border-radius:12px;background:#fff;color:#111a2e;text-align:left}
+.copy{display:block;width:100%;font-size:16px;font-weight:bold;padding:14px;border-radius:12px;border:0;background:#0f3d8c;color:#fff;margin-top:10px;-webkit-appearance:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#fff;border-top:1px solid #dde4f1;display:-webkit-box;display:-webkit-flex;display:flex}
+.tabs a{-webkit-box-flex:1;-webkit-flex:1;flex:1;text-align:center;padding:16px 2px;text-decoration:none;color:#0f3d8c;font-weight:bold;font-size:14px}
+.drawer-wrap{display:none}
+.drawer-wrap:target{display:block}
+.scrim{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);z-index:20}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:85%;max-width:340px;background:#fff;z-index:21;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 30px;box-shadow:4px 0 30px rgba(0,0,0,.25)}
+.rtl .drawer{left:auto;right:0}
+.dh{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;-webkit-box-align:center;-webkit-align-items:center;align-items:center;margin-bottom:6px}
+.dh b{font-size:20px;color:#0f3d8c}
+.x{display:block;width:44px;height:44px;line-height:42px;text-align:center;border:1px solid #dde4f1;border-radius:12px;font-size:26px;text-decoration:none;color:#111a2e}
+.drawer h4{margin:16px 0 4px;font-size:13px;color:#55627e}
+.it{display:block;padding:13px 12px;border-radius:12px;color:#111a2e;text-decoration:none;font-size:16px}
+.it:active{background:#eaf0fb}
+.it small{float:right;background:#eaf0fb;border-radius:10px;padding:0 8px;font-size:13px;color:#55627e}
+.rtl .it small{float:left}
+.lg a{display:inline-block;width:48%;text-align:center;padding:12px 0;border-radius:12px;border:1px solid #dde4f1;text-decoration:none;color:#111a2e;font-weight:bold}
+.lg a.on{background:#0f3d8c;border-color:#0f3d8c;color:#fff}
 </style>
 </head>
-<body>
-<header id="top">
- <div class="wrap">
-  <div class="top"><div style="display:flex;align-items:center;gap:10px"><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span class="logo" data-i="logo"></span></div>
-   <div class="lang" role="group" aria-label="Langue"><button id="lfr" aria-pressed="true">Français</button><button id="ldr" aria-pressed="false">الدارجة</button></div>
-  </div>
-  <h1 data-i="h1"></h1>
-  <p data-i="intro"></p>
-  <div class="ribbon"><div class="bar"><div class="day" data-i="ribbon"></div></div>
-   <div class="ticks"><span>00h</span><span>06h</span><span>12h</span><span>18h</span><span>24h</span></div></div>
- </div>
-</header>
-
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-hidden="true"><div class="dh"><b data-i="logo"></b><button class="x" id="dclose" aria-label="Fermer">×</button></div><h4 data-i="mJobs"></h4><div id="dcats"></div><h4 data-i="mPages"></h4><div id="dsecs"></div><h4 data-i="mLang"></h4><div class="lg"><button data-l="fr">Français</button><button data-l="dr">الدارجة</button></div></aside>
-<div class="filters" id="offres">
- <div class="wrap">
-  <input id="q" type="search">
-  <div class="chips" id="chips"></div>
+<body class="ltr">
+<div id="menu" class="drawer-wrap">
+ <a class="scrim" href="#top" aria-label="Fermer"></a>
+ <div class="drawer">
+  <div class="dh"><b>Emplois Tanger</b><a class="x" href="#top" aria-label="Fermer">&times;</a></div>
+  <h4>Offres par type</h4><a class="it" href="#c-call">Centre d&#x27;appels<small>4</small></a><a class="it" href="#c-office">Bureau<small>9</small></a><a class="it" href="#c-reception">Accueil<small>3</small></a><a class="it" href="#c-medical">Clinique<small>5</small></a><a class="it" href="#c-retail">Magasin<small>7</small></a><a class="it" href="#c-school">École<small>3</small></a>
+  <h4>Pages</h4><a class="it" href="#offres">Offres</a><a class="it" href="#sites">Sites</a><a class="it" href="#conseils">Conseils</a><a class="it" href="#message">Message</a>
+  <h4>Langue</h4>
+  <div class="lg"><a href="index.html" class="on">Français</a><a href="dr.html">الدارجة</a></div>
  </div>
 </div>
-
-<main class="wrap">
- <section>
-  <p class="count" id="count"></p>
-  <div class="grid" id="grid"></div>
- </section>
-
- <section id="sites">
-  <h2 data-i="sitesH"></h2>
-  <p class="note" data-i="sitesP" style="margin:0 0 12px"></p>
-  <div class="boards" id="boards"></div>
- </section>
-
- <section id="conseils">
-  <h2 data-i="tipsH"></h2>
-  <div class="panel"><ul class="t" id="tips"></ul></div>
-  <div class="warnbox" data-i="scam"></div>
-  <h2 style="margin-top:24px" data-i="helpH"></h2>
-  <div class="panel"><ul class="t" id="help"></ul></div>
- </section>
-
- <section id="message">
-  <h2 data-i="msgH"></h2>
-  <p class="note" data-i="msgP" style="margin:0 0 10px"></p>
-  <pre id="msg">Bonjour Madame, Monsieur,
+<div class="header" id="top">
+ <div class="wrap">
+  <div class="topbar">
+   <a class="burger" href="#menu" aria-label="Menu"><span></span><span></span><span></span></a>
+   <span class="logo">Emplois Tanger</span>
+   <a class="langbtn" href="dr.html">الدارجة</a>
+  </div>
+  <h1>Emplois de jour à Tanger</h1>
+  <p>Des offres simples pour débutantes : bureau, accueil, centre d&#x27;appels, magasins, cliniques et écoles. Horaires de jour, pas de travail de nuit. En français et en darija.</p>
+  <div class="day">Environ 8h – 19h · pas de nuit</div>
+ </div>
+</div>
+<div class="wrap">
+ <div class="sec" id="offres">
+  <div class="chips"><a class="f" href="#c-call">Centre d&#x27;appels <small>4</small></a><a class="f" href="#c-office">Bureau <small>9</small></a><a class="f" href="#c-reception">Accueil <small>3</small></a><a class="f" href="#c-medical">Clinique <small>5</small></a><a class="f" href="#c-retail">Magasin <small>7</small></a><a class="f" href="#c-school">École <small>3</small></a></div>
+  <p class="count">31 offres</p>
+  <div class="cat" id="c-call"><h2>Centre d&#x27;appels <small>4</small></h2><div class="grid"><div class="job"><h3 dir="ltr">Chargé(e) de clientèle francophone — débutants acceptés</h3><div class="who" dir="ltr">Tingis Groupe</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">Ouvert jusqu&#x27;au 13/12/2026</span></div><p>Meilleur premier choix : le français oral compte le plus, formation payée. Demandez l&#x27;horaire de jour.</p><div class="go"><a class="btn" href="https://www.jobsquare.ma/job/28878/chargé-e-de-clientèle-francophone-h-f-centre-d-appels-débutants-acceptés-plusieurs-postes-tanger/" target="_blank" rel="noopener">Voir l&#x27;offre</a><a class="btn alt" href="https://www.dreamjob.ma/emploi/a-tanger-tingis-group-recrute-des-conseillers-clientele-francophones/" target="_blank" rel="noopener">Autre lien</a></div></div><div class="job"><h3 dir="ltr">Téléconseiller(ère) service client — CDI, transport assuré</h3><div class="who" dir="ltr">Centre d&#x27;appels, Tanger</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">À vérifier</span></div><p>CDI avec transport. Appels entrants seulement (plus facile que la vente).</p><div class="go"><a class="btn" href="https://www.jobsquare.ma/job/21328/téléconseiller-ère-service-client-h-f-appels-entrants-cdi-transport-assuré-tanger/" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Toutes les offres centres d&#x27;appels à Tanger</h3><div class="who" dir="ltr">Jobsquare (mis à jour chaque jour)</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">Liste à jour</span></div><p>Choisissez « francophone » ou « arabophone ». La darija est appréciée.</p><div class="go"><a class="btn" href="https://www.jobsquare.ma/emploi/centre-appel-tanger/" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Offres téléconseillère à Tanger</h3><div class="who" dir="ltr">Indeed Maroc</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">Liste à jour</span></div><p>Ignorez les offres en anglais et de nuit.</p><div class="go"><a class="btn" href="https://ma.indeed.com/Tanger-emplois-T%C3%A9l%C3%A9conseillere" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div></div></div><div class="cat" id="c-office"><h2>Bureau <small>9</small></h2><div class="grid"><div class="job"><h3 dir="ltr">Agent polyvalent(e) — dossiers visa et accueil</h3><div class="who" dir="ltr">TLScontact Maroc, Tanger</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">À vérifier</span></div><p>Horaires de bureau dans un centre de visas. Accueil et dossiers, tout en français.</p><div class="go"><a class="btn" href="https://www.dreamjob.ma/emploi/tlscontact-maroc-recrute-a-tanger-des-maintenant/" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Assistante administrative — débutante acceptée</h3><div class="who" dir="ltr">Akkodis Maroc, Tanger</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag">Bac+2 demandé</span><span class="tag st">À vérifier</span></div><p>Demande Bac+2 (DEUG accepté).</p><div class="go"><a class="btn" href="https://www.rekrute.com/offre-emploi-assistante-administratifve-recrutement-akkodis-maroc-tanger-182620.html" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Assistante administration des ventes</h3><div class="who" dir="ltr">Akkodis Maroc, Tanger</div><div class="tags"><span class="tag">Bac+2 demandé</span><span class="tag st">Ouvert jusqu&#x27;au 08/12/2026</span></div><p>Demande Bac+2/3. Postulez vite, la date limite est proche.</p><div class="go"><a class="btn" href="https://www.rekrute.com/offre-emploi-assistante-administration-des-ventes-recrutement-akkodis-maroc-tanger-187286.html" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Assistante administrative — débutante acceptée</h3><div class="who" dir="ltr">CDB, Tanger</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag">Bac+2 demandé</span><span class="tag st">À vérifier</span></div><p>Débutantes acceptées. Bac+2 en gestion demandé.</p><div class="go"><a class="btn" href="https://ma.indeed.com/q-cdb-emplois.html" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Assistante administrative — bureau</h3><div class="who" dir="ltr">g3s SARL, Tanger</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">À vérifier</span></div><p>Petite entreprise. CDD, stage ou CDI : bon premier emploi.</p><div class="go"><a class="btn" href="https://ma.indeed.com/l-azzinate-emplois.html" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Assistante administrative — agence immobilière</h3><div class="who" dir="ltr">CAP 21 Property, Tanger</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">À vérifier</span></div><p>Bureau d&#x27;agence. Français et darija avec les clients.</p><div class="go"><a class="btn" href="https://ma.indeed.com/Tanger-emplois" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Agent de saisie — service qualité (CDI)</h3><div class="who" dir="ltr">Transport et logistique, Tanger</div><div class="tags"><span class="tag">Bac+2 demandé</span><span class="tag st">À vérifier</span></div><p>Saisie sur ordinateur. Bac+2 et un peu d&#x27;expérience.</p><div class="go"><a class="btn" href="https://africarrieres.com/maroc/fr/emplois/opportunite-a-tanger-agent-de-saisie-service-qualite" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Agents administratifs polyvalents (intérim)</h3><div class="who" dir="ltr">Tectra, Tanger Free Zone</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">À vérifier</span></div><p>Saisie et classement. Vérifiez que l&#x27;équipe travaille le jour.</p><div class="go"><a class="btn" href="https://www.dreamjob.ma/emploi/tectra-recrute-des-agents-administratifs/" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Offres back office et assistante</h3><div class="who" dir="ltr">Jooble, Tanger</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">Liste à jour</span></div><p>Plusieurs sites réunis. Ignorez les offres en anglais.</p><div class="go"><a class="btn" href="https://ma.jooble.org/emploi-assistante-administrative/Tanger" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div></div></div><div class="cat" id="c-reception"><h2>Accueil <small>3</small></h2><div class="grid"><div class="job"><h3 dir="ltr">Réceptionniste &amp; confirmatrice digitale</h3><div class="who" dir="ltr">MAR Consulting, Tanger</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">À vérifier</span></div><p>Accueil + confirmation des commandes par téléphone. Cherchez « MAR Consulting » sur la page.</p><div class="go"><a class="btn" href="https://ma.indeed.com/q-reception-emplois.html" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Réceptionniste — agence immobilière</h3><div class="who" dir="ltr">Agence immobilière, Tanger</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">À vérifier</span></div><p>Accueil des clients et réservations. Horaires de bureau.</p><div class="go"><a class="btn" href="https://ma.indeed.com/Tanger-emplois" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Réceptionniste — ouverture d&#x27;hôtel</h3><div class="who" dir="ltr">Barceló Tanger</div><div class="tags"><span class="tag ok">Sans diplôme</span><span class="tag st">Horaire de jour à confirmer</span></div><p>L&#x27;hôtel tourne 24h/24. Postulez seulement si on vous donne le matin ou l&#x27;après-midi.</p><div class="go"><a class="btn" href="https://www.dreamjob.ma/emploi/barcelo-tanger-recrute-plusieurs-profils/" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div></div></div><div class="cat" id="c-medical"><h2>Clinique <small>5</small></h2><div class="grid"><div class="job"><h3 dir="ltr">Hôtesse d&#x27;accueil — clinique</h3><div class="who" dir="ltr">Akdital, Tanger</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">À vérifier</span></div><p>Accueil de clinique. Vérifiez que c&#x27;est seulement le jour.</p><div class="go"><a class="btn" href="https://www.rekrute.com/en/offre-emploi-hotesse-daccueil-recrutement-akdital-tanger-188028.html" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Secrétaire médicale</h3><div class="who" dir="ltr">Akdital, Tanger</div><div class="tags"><span class="tag">Bac+2 demandé</span><span class="tag st">À vérifier</span></div><p>Travail de bureau : accueil des patients, rendez-vous, dossiers.</p><div class="go"><a class="btn" href="https://www.rekrute.com/offre-emploi-secretaire-medicale-recrutement-akdital-tanger-188717.html" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Agents administratifs — facturation et accueil</h3><div class="who" dir="ltr">Clinique Internationale de Tanger</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">Ancienne offre — suivre l&#x27;entreprise</span></div><p>Cette clinique recrute souvent. Envoyez une candidature spontanée.</p><div class="go"><a class="btn" href="https://www.dreamjob.ma/emploi/la-clinique-internationale-de-tanger-recrute-agents-administratifs-facturation-demandes/" target="_blank" rel="noopener">Voir l&#x27;offre</a><a class="btn alt" href="https://www.dreamjob.ma/emploi/cim-sante-emploi-recrutement/" target="_blank" rel="noopener">Autre lien</a></div></div><div class="job"><h3 dir="ltr">Assistante médicale — cabinet médical</h3><div class="who" dir="ltr">Cabinet médical, Tanger</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">À vérifier</span></div><p>CDI. Les cabinets de médecin travaillent en journée.</p><div class="go"><a class="btn" href="https://www.jobsquare.ma/company/1100062/cabinet-médical/" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Offres assistante médicale à Tanger</h3><div class="who" dir="ltr">Indeed Maroc</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">Liste à jour</span></div><p>Beaucoup de cabinets forment les débutantes.</p><div class="go"><a class="btn" href="https://ma.indeed.com/Tanger-emplois-Assistante-M%C3%A9dicale" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div></div></div><div class="cat" id="c-retail"><h2>Magasin <small>7</small></h2><div class="grid"><div class="job"><h3 dir="ltr">Conseillère de vente</h3><div class="who" dir="ltr">Magasin de vêtements, Tanger</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">À vérifier</span></div><p>Horaires de magasin. Bon premier emploi sans diplôme.</p><div class="go"><a class="btn" href="https://www.jobsquare.ma/company/1106771/magasin-de-vêtements/" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Vendeuse</h3><div class="who" dir="ltr">Magasin, Tanger</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">À vérifier</span></div><p>Demandez l&#x27;heure de fermeture : certains centres commerciaux ferment à 22h.</p><div class="go"><a class="btn" href="https://www.jobsquare.ma/job/6289/vendeuse-à-tanger/" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Vendeuse / responsable de boutique — 3 500 MAD</h3><div class="who" dir="ltr">Offre ANAPEC, Tanger-Assilah</div><div class="tags"><span class="tag">Bac+2 demandé</span><span class="tag st">À vérifier</span></div><p>CDI avec salaire affiché. Demande un diplôme et 6 à 12 mois d&#x27;expérience.</p><div class="go"><a class="btn" href="https://www.wadifapublic.ma/fr/anapec/6c2a30ef-d13f-4087-ad2d-00085e50c99a" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Vendeurs / caissiers</h3><div class="who" dir="ltr">Koton</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">À vérifier</span></div><p>Grande chaîne avec formation et CNSS. Demandez le magasin de Tanger.</p><div class="go"><a class="btn" href="https://www.dreamjob.ma/emploi/koton-recrute-vendeurs-caissiers/" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Conseillères de vente — magasin de Tanger</h3><div class="who" dir="ltr">Mievic Morocco</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">À vérifier</span></div><p>Mode. L&#x27;expérience aide mais n&#x27;est pas obligatoire.</p><div class="go"><a class="btn" href="https://www.dreamjob.ma/emploi/offres-demploi-a-tanger-rejoignez-lunivers-tendance-de-mievic-morocco/" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Vendeuse numérique</h3><div class="who" dir="ltr">Mega V.Stores, Tanger</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">À vérifier</span></div><p>Temps plein dans un magasin d&#x27;électronique.</p><div class="go"><a class="btn" href="https://ma.indeed.com/cmp/Mega-V.stores-Morocco" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Toutes les offres vente à Tanger</h3><div class="who" dir="ltr">Jobsquare</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">Liste à jour</span></div><p>Mis à jour chaque jour. Les magasins embauchent le plus vite.</p><div class="go"><a class="btn" href="https://www.jobsquare.ma/offres/commerce-vente-tanger/" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div></div></div><div class="cat" id="c-school"><h2>École <small>3</small></h2><div class="grid"><div class="job"><h3 dir="ltr">Maîtresse de français — préscolaire</h3><div class="who" dir="ltr">Al Azizia, Tanger</div><div class="tags"><span class="tag">Bac+2 demandé</span><span class="tag st">À vérifier</span></div><p>Enseigner le français aux petits. Demande DEUG/Bac+2.</p><div class="go"><a class="btn" href="https://www.rekrute.com/al-azizia-emploi-recrutement-313105.html" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Assistante maternelle / éducatrice</h3><div class="who" dir="ltr">Al Jabr et écoles privées</div><div class="tags"><span class="tag ok">Débutante OK</span><span class="tag ok">Sans diplôme</span><span class="tag st">Liste à jour</span></div><p>Horaires d&#x27;école, vacances libres. Cherchez « Tanger ».</p><div class="go"><a class="btn" href="https://ma.indeed.com/q-ecole-emplois.html" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div><div class="job"><h3 dir="ltr">Offres dans les écoles à Tanger</h3><div class="who" dir="ltr">Jooble</div><div class="tags"><span class="tag">Bac+2 demandé</span><span class="tag st">Liste à jour</span></div><p>Écoles privées et cours de soutien en français.</p><div class="go"><a class="btn" href="https://ma.jooble.org/emploi-enseignante/Tanger" target="_blank" rel="noopener">Voir l&#x27;offre</a></div></div></div></div>
+ </div>
+ <div class="sec" id="sites"><h2>Sites à consulter chaque semaine</h2><p class="note">Les offres changent vite. Regardez ces sites 2 fois par semaine.</p><div class="grid"><a class="board" href="https://ma.indeed.com/Tanger-emplois" target="_blank" rel="noopener"><b dir="ltr">Indeed Maroc — Tanger</b><span>Le plus d&#x27;offres.</span></a><a class="board" href="https://www.jobsquare.ma/offres/commerce-vente-tanger/" target="_blank" rel="noopener"><b dir="ltr">Jobsquare — Tanger</b><span>Débutantes et centres d&#x27;appels.</span></a><a class="board" href="https://www.rekrute.com" target="_blank" rel="noopener"><b dir="ltr">ReKrute</b><span>Grandes entreprises. Créez un compte et ajoutez votre CV.</span></a><a class="board" href="https://www.emploi.ma" target="_blank" rel="noopener"><b dir="ltr">Emploi.ma</b><span>Créez une alerte pour Tanger.</span></a><a class="board" href="https://www.dreamjob.ma" target="_blank" rel="noopener"><b dir="ltr">Dreamjob.ma</b><span>Nouvelles offres chaque jour.</span></a><a class="board" href="https://www.wadifapublic.ma/fr/anapec/ville/tanger" target="_blank" rel="noopener"><b dir="ltr">ANAPEC — offres Tanger</b><span>Offres de l&#x27;État à Tanger.</span></a><a class="board" href="https://www.anapec.org" target="_blank" rel="noopener"><b dir="ltr">ANAPEC</b><span>Inscription gratuite, programme Idmaj.</span></a><a class="board" href="https://ma.jooble.org/emploi-assistante-administrative/Tanger" target="_blank" rel="noopener"><b dir="ltr">Jooble — Tanger</b><span>Plusieurs sites réunis.</span></a></div></div>
+ <div class="sec" id="conseils"><h2>Avant de postuler</h2><div class="panel"><ul><li><b>Horaires :</b> les centres d'appels et les hôtels travaillent par équipes. Demandez toujours : « Est-ce que le poste est en horaire de jour uniquement ? » Refusez les postes avec équipe de nuit.</li><li><b>Diplôme :</b> beaucoup de postes de bureau demandent Bac+2. Si vous avez validé 1 ou 2 années à la faculté, écrivez-le sur le CV et postulez quand même. Les magasins, l'accueil et les centres d'appels demandent rarement un diplôme.</li><li><b>Salaire :</b> un(e) débutant(e) en centre d'appels francophone à Tanger gagne environ 3 500 à 4 500 MAD par mois, parfois avec primes et transport. Demandez si vous serez déclarée à la CNSS.</li><li><b>CV :</b> une page en français. Langues : Français courant · Darija langue maternelle · Arabe courant.</li><li><b>Rythme :</b> postulez à 5 offres par semaine, en commençant par « Débutante OK ».</li><li><b>Centres d'appels :</b> préparez une présentation de 1 minute en français. Le test se fait surtout à l'oral.</li></ul></div>
+  <div class="warnbox"><b>Attention aux arnaques :</b> un vrai employeur ne demande jamais d'argent (formation, uniforme, « frais de dossier »). L'entretien se fait dans un bureau ou un magasin, jamais dans un appartement. Une offre seulement sur WhatsApp, sans nom d'entreprise : ignorez-la.</div>
+  <h2 class="mt">Aide gratuite de l&#x27;État</h2><div class="panel"><ul><li><b>ANAPEC Tanger</b> : inscription gratuite avec la CIN. Offres locales et programme <b>Idmaj</b> (contrat d'insertion pour les jeunes, ouvert aussi aux jeunes sans diplôme depuis 2026). <a href='https://www.anapec.org'>anapec.org</a></li><li><b>Forums de l'emploi</b> : l'ANAPEC organise des journées de recrutement à Tanger, avec beaucoup d'employeurs le même jour.</li><li><b>OFPPT</b> : formations courtes (assistante administrative, vente) qui donnent un diplôme et ouvrent les postes Bac+2. <a href='https://www.ofppt.ma'>ofppt.ma</a></li></ul></div></div>
+ <div class="sec" id="message"><h2>Message pour postuler</h2><p class="note">Copiez ce message, mettez votre prénom à la place des points, et envoyez-le avec votre CV.</p>
+<textarea id="msg" rows="12" readonly dir="ltr">Bonjour Madame, Monsieur,
 
 Je m'appelle ............, j'habite à Tanger. J'ai étudié à la Faculté des Lettres et Sciences Humaines. Je parle couramment le français et la darija. Je suis sérieuse, ponctuelle et motivée.
 
@@ -135,105 +119,26 @@ Votre offre m'intéresse beaucoup. Je suis disponible immédiatement pour un pos
 
 Je reste à votre disposition pour un entretien.
 Cordialement,
-............</pre>
-  <button class="copy" id="copy" data-i="copy"></button>
-  <p class="note" id="copied" style="text-align:center"></p>
-  <p class="note" data-i="foot" style="margin-top:20px"></p>
- </section>
-</main>
-
-<nav class="tabs" id="tabs">
- <a href="#offres" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg><span data-i="t1"></span></a>
- <a href="#sites"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span data-i="t2"></span></a>
- <a href="#conseils"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-i="t3"></span></a>
- <a href="#message"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><span data-i="t4"></span></a>
-</nav>
-
+............</textarea>
+  <button class="copy" id="copy" type="button">Copier le message</button>
+  <p class="note center" id="copied"></p>
+  <p class="note">Mis à jour le 3 décembre 2026. Certaines offres peuvent être fermées : ouvrez le lien pour vérifier avant de postuler.</p>
+  <p class="center"><a href="#top">Haut de page &uarr;</a></p>
+ </div>
+</div>
+<div class="tabs">
+ <a href="#offres">Offres</a><a href="#sites">Sites</a><a href="#conseils">Conseils</a><a href="#message">Message</a>
+</div>
 <script>
-{
-const T={
-fr:{logo:"Emplois Tanger",h1:"Emplois de jour à Tanger",intro:"Des offres simples pour débutantes : bureau, accueil, centre d'appels, magasins, cliniques et écoles. Horaires de jour, pas de travail de nuit. En français et en darija.",ribbon:"Environ 8h – 19h · pas de nuit",search:"Chercher : vendeuse, accueil, Akdital…",all:"Tout",call:"Centre d'appels",office:"Bureau",reception:"Accueil",medical:"Clinique",retail:"Magasin",school:"École",beg:"Débutante OK",nodeg:"Sans diplôme",count:(a,b)=>`${a} offres sur ${b}`,tagBeg:"Débutante OK",tagNo:"Sans diplôme",tagDeg:"Bac+2 demandé",open:"Voir l'offre",other:"Autre lien",empty:"Aucune offre. Enlevez un filtre.",sitesH:"Sites à consulter chaque semaine",sitesP:"Les offres changent vite. Regardez ces sites 2 fois par semaine.",tipsH:"Avant de postuler",scam:"<b>Attention aux arnaques :</b> un vrai employeur ne demande jamais d'argent (formation, uniforme, « frais de dossier »). L'entretien se fait dans un bureau ou un magasin, jamais dans un appartement. Une offre seulement sur WhatsApp, sans nom d'entreprise : ignorez-la.",helpH:"Aide gratuite de l'État",msgH:"Message pour postuler",msgP:"Copiez ce message, mettez votre prénom à la place des points, et envoyez-le avec votre CV.",copy:"Copier le message",copied:"Copié !",copyFail:"Sélectionnez le texte et copiez-le.",foot:"Mis à jour le 3 décembre 2026. Certaines offres peuvent être fermées : ouvrez le lien pour vérifier avant de postuler.",t1:"Offres",t2:"Sites",t3:"Conseils",t4:"Message",mJobs:"Offres par type",mPages:"Pages",mLang:"Langue",
-tips:["<b>Horaires :</b> les centres d'appels et les hôtels travaillent par équipes. Demandez toujours : « Est-ce que le poste est en horaire de jour uniquement ? » Refusez les postes avec équipe de nuit.","<b>Diplôme :</b> beaucoup de postes de bureau demandent Bac+2. Si vous avez validé 1 ou 2 années à la faculté, écrivez-le sur le CV et postulez quand même. Les magasins, l'accueil et les centres d'appels demandent rarement un diplôme.","<b>Salaire :</b> un(e) débutant(e) en centre d'appels francophone à Tanger gagne environ 3 500 à 4 500 MAD par mois, parfois avec primes et transport. Demandez si vous serez déclarée à la CNSS.","<b>CV :</b> une page en français. Langues : Français courant · Darija langue maternelle · Arabe courant.","<b>Rythme :</b> postulez à 5 offres par semaine, en commençant par « Débutante OK ».","<b>Centres d'appels :</b> préparez une présentation de 1 minute en français. Le test se fait surtout à l'oral."],
-help:["<b>ANAPEC Tanger</b> : inscription gratuite avec la CIN. Offres locales et programme <b>Idmaj</b> (contrat d'insertion pour les jeunes, ouvert aussi aux jeunes sans diplôme depuis 2026). <a href='https://www.anapec.org'>anapec.org</a>","<b>Forums de l'emploi</b> : l'ANAPEC organise des journées de recrutement à Tanger, avec beaucoup d'employeurs le même jour.","<b>OFPPT</b> : formations courtes (assistante administrative, vente) qui donnent un diplôme et ouvrent les postes Bac+2. <a href='https://www.ofppt.ma'>ofppt.ma</a>"]},
-dr:{logo:"خدمة فطنجة",h1:"خدمات ديال النهار فطنجة",intro:"عروض ساهلة للي باقي ما خدماتش: بيرو، أكوي، سونطر ديال الأبيل، الحوانت، الكلينيكات والمدارس. الخدمة بالنهار، بلا ليل.",ribbon:"تقريبا من 8 الصباح حتى 7 العشية · بلا ليل",search:"قلبي: vendeuse، accueil، Akdital…",all:"كلشي",call:"سونطر ديال الأبيل",office:"بيرو",reception:"أكوي",medical:"كلينيك",retail:"حانوت",school:"مدرسة",beg:"بلا تجربة",nodeg:"بلا ديبلوم",count:(a,b)=>`${a} عرض من ${b}`,tagBeg:"بلا تجربة",tagNo:"بلا ديبلوم",tagDeg:"خاص Bac+2",open:"شوفي العرض",other:"رابط آخر",empty:"ما كاين حتى عرض. حيدي شي فلتر.",sitesH:"سيتات خاصك تشوفيهم كل سيمانة",sitesP:"العروض كيتبدلو بزربة. شوفي هاد السيتات جوج مرات فالسيمانة.",tipsH:"قبل ما تبعتي",scam:"<b>ردي البال من النصابة:</b> الشركة الحقيقية عمرها ما تطلب منك الفلوس (تكوين، لباس، «مصاريف الدوسي»). الأنتروفيو كيكون فبيرو ولا فحانوت، ماشي فشي دار. إلا كان العرض غير فالواتساب وبلا سمية ديال الشركة، خليه.",helpH:"مساعدة فابور من الدولة",msgH:"ميساج باش تبعتي",msgP:"كوبيي هاد الميساج، كتبي سميتك فبلاصة النقط، وصيفطيه مع CV ديالك.",copy:"كوبيي الميساج",copied:"تكوبا!",copyFail:"حددي النص وكوبييه.",foot:"آخر تحديث: 3 دجنبر 2026. شي عروض يقدرو يكونو تسدو: حلي الرابط وتأكدي قبل ما تبعتي.",t1:"العروض",t2:"السيتات",t3:"نصائح",t4:"الميساج",mJobs:"العروض حسب النوع",mPages:"الصفحات",mLang:"اللغة",
-tips:["<b>الوقت:</b> السونطرات ديال الأبيل والأوطيلات خدامين بالنوبة. ديما سولي: «Est-ce que le poste est en horaire de jour uniquement ?» وإلا كانت خدمة الليل، قولي لا.","<b>الديبلوم:</b> بزاف ديال خدمات البيرو كيطلبو Bac+2. إلا قريتي عام ولا جوج فالفاك، كتبيها فالـCV وبعتي عادي. الحوانت والأكوي والسونطرات قليل فين كيطلبو ديبلوم.","<b>الخلصة:</b> اللي باقي جديد فسونطر ديال الأبيل بالفرنسية فطنجة كيشد تقريبا 3500 حتى 4500 درهم فالشهر، وشي مرات بريمات والطرانسبور. سولي واش غادي يصرحو بيك فالـCNSS.","<b>الـCV:</b> صفحة وحدة بالفرنسية. اللغات: الفرنسية مزيان · الدارجة · العربية.","<b>الريتم:</b> بعتي ل 5 عروض فالسيمانة، وبداي باللي مكتوب فيهم «بلا تجربة».","<b>السونطرات:</b> وجدي تقديم ديال دقيقة بالفرنسية. التيست كيكون غالبا بالهضرة."],
-help:["<b>ANAPEC طنجة</b>: التسجيل فابور بالبطاقة الوطنية. فيها عروض ديال طنجة وبرنامج <b>إدماج</b> (عقد ديال الشباب، ولّى مفتوح حتى للي ما عندهمش ديبلوم من 2026). <a href='https://www.anapec.org'>anapec.org</a>","<b>فورومات ديال الخدمة</b>: ANAPEC كدير أيام ديال التوظيف فطنجة، فيها بزاف ديال الشركات فنهار واحد.","<b>OFPPT</b>: تكوينات قصيرة (مساعدة إدارية، البيع) كتعطيك ديبلوم وكتحل ليك الباب لخدمات Bac+2. <a href='https://www.ofppt.ma'>ofppt.ma</a>"]}
-};
-const J=[
- ["Chargé(e) de clientèle francophone — débutants acceptés","Tingis Groupe","call",1,0,1,"https://www.jobsquare.ma/job/28878/chargé-e-de-clientèle-francophone-h-f-centre-d-appels-débutants-acceptés-plusieurs-postes-tanger/","https://www.dreamjob.ma/emploi/a-tanger-tingis-group-recrute-des-conseillers-clientele-francophones/","Meilleur premier choix : le français oral compte le plus, formation payée. Demandez l'horaire de jour.","أحسن اختيار للبداية: كيهمهم غير تهضري الفرنسية مزيان، والتكوين مخلص. طلبي خدمة النهار."],
- ["Téléconseiller(ère) service client — CDI, transport assuré","Centre d'appels, Tanger","call",1,0,0,"https://www.jobsquare.ma/job/21328/téléconseiller-ère-service-client-h-f-appels-entrants-cdi-transport-assuré-tanger/","","CDI avec transport. Appels entrants seulement (plus facile que la vente).","CDI مع الطرانسبور. غير كتجاوبي على الناس اللي عيطو (أسهل من البيع)."],
- ["Toutes les offres centres d'appels à Tanger","Jobsquare (mis à jour chaque jour)","call",1,0,2,"https://www.jobsquare.ma/emploi/centre-appel-tanger/","","Choisissez « francophone » ou « arabophone ». La darija est appréciée.","ختاري «francophone» ولا «arabophone». الدارجة كيبغيوها."],
- ["Offres téléconseillère à Tanger","Indeed Maroc","call",1,0,2,"https://ma.indeed.com/Tanger-emplois-T%C3%A9l%C3%A9conseillere","","Ignorez les offres en anglais et de nuit.","خلي العروض اللي بالنجليزية ولا بالليل."],
- ["Agent polyvalent(e) — dossiers visa et accueil","TLScontact Maroc, Tanger","office",1,0,0,"https://www.dreamjob.ma/emploi/tlscontact-maroc-recrute-a-tanger-des-maintenant/","","Horaires de bureau dans un centre de visas. Accueil et dossiers, tout en français.","وقت البيرو فسونطر ديال الفيزا. أكوي ودوسيات، كلشي بالفرنسية."],
- ["Réceptionniste & confirmatrice digitale","MAR Consulting, Tanger","reception",1,0,0,"https://ma.indeed.com/q-reception-emplois.html","","Accueil + confirmation des commandes par téléphone. Cherchez « MAR Consulting » sur la page.","أكوي وتأكيد الكوموند فالتيليفون. قلبي على «MAR Consulting» فالصفحة."],
- ["Réceptionniste — agence immobilière","Agence immobilière, Tanger","reception",1,0,0,"https://ma.indeed.com/Tanger-emplois","","Accueil des clients et réservations. Horaires de bureau.","استقبال الكليان والحجوزات. وقت البيرو."],
- ["Hôtesse d'accueil — clinique","Akdital, Tanger","medical",1,0,0,"https://www.rekrute.com/en/offre-emploi-hotesse-daccueil-recrutement-akdital-tanger-188028.html","","Accueil de clinique. Vérifiez que c'est seulement le jour.","أكوي فكلينيك. تأكدي باللي غير بالنهار."],
- ["Secrétaire médicale","Akdital, Tanger","medical",0,1,0,"https://www.rekrute.com/offre-emploi-secretaire-medicale-recrutement-akdital-tanger-188717.html","","Travail de bureau : accueil des patients, rendez-vous, dossiers.","خدمة البيرو: استقبال المرضى، المواعيد والدوسيات."],
- ["Agents administratifs — facturation et accueil","Clinique Internationale de Tanger","medical",1,0,3,"https://www.dreamjob.ma/emploi/la-clinique-internationale-de-tanger-recrute-agents-administratifs-facturation-demandes/","https://www.dreamjob.ma/emploi/cim-sante-emploi-recrutement/","Cette clinique recrute souvent. Envoyez une candidature spontanée.","هاد الكلينيك كتشغل بزاف. صيفطي ليهم CV ديالك حتى بلا عرض."],
- ["Assistante médicale — cabinet médical","Cabinet médical, Tanger","medical",1,0,0,"https://www.jobsquare.ma/company/1100062/cabinet-médical/","","CDI. Les cabinets de médecin travaillent en journée.","CDI. عيادات الطبيب خدامين غير بالنهار."],
- ["Offres assistante médicale à Tanger","Indeed Maroc","medical",1,0,2,"https://ma.indeed.com/Tanger-emplois-Assistante-M%C3%A9dicale","","Beaucoup de cabinets forment les débutantes.","بزاف ديال العيادات كيعلمو اللي جديدة."],
- ["Assistante administrative — débutante acceptée","Akkodis Maroc, Tanger","office",1,1,0,"https://www.rekrute.com/offre-emploi-assistante-administratifve-recrutement-akkodis-maroc-tanger-182620.html","","Demande Bac+2 (DEUG accepté).","كيطلبو Bac+2 (DEUG مقبول)."],
- ["Assistante administration des ventes","Akkodis Maroc, Tanger","office",0,1,4,"https://www.rekrute.com/offre-emploi-assistante-administration-des-ventes-recrutement-akkodis-maroc-tanger-187286.html","","Demande Bac+2/3. Postulez vite, la date limite est proche.","كيطلبو Bac+2/3. بعتي دغيا، الأجل قريب."],
- ["Assistante administrative — débutante acceptée","CDB, Tanger","office",1,1,0,"https://ma.indeed.com/q-cdb-emplois.html","","Débutantes acceptées. Bac+2 en gestion demandé.","كيقبلو اللي جديدة. خاص Bac+2 فالتسيير."],
- ["Assistante administrative — bureau","g3s SARL, Tanger","office",1,0,0,"https://ma.indeed.com/l-azzinate-emplois.html","","Petite entreprise. CDD, stage ou CDI : bon premier emploi.","شركة صغيرة. CDD، ستاج ولا CDI: مزيانة للبداية."],
- ["Assistante administrative — agence immobilière","CAP 21 Property, Tanger","office",1,0,0,"https://ma.indeed.com/Tanger-emplois","","Bureau d'agence. Français et darija avec les clients.","بيرو ديال وكالة. الفرنسية والدارجة مع الكليان."],
- ["Agent de saisie — service qualité (CDI)","Transport et logistique, Tanger","office",0,1,0,"https://africarrieres.com/maroc/fr/emplois/opportunite-a-tanger-agent-de-saisie-service-qualite","","Saisie sur ordinateur. Bac+2 et un peu d'expérience.","الكتابة فالكومبيوتر. خاص Bac+2 وشوية ديال التجربة."],
- ["Agents administratifs polyvalents (intérim)","Tectra, Tanger Free Zone","office",1,0,0,"https://www.dreamjob.ma/emploi/tectra-recrute-des-agents-administratifs/","","Saisie et classement. Vérifiez que l'équipe travaille le jour.","الكتابة والترتيب. تأكدي باللي الخدمة بالنهار."],
- ["Offres back office et assistante","Jooble, Tanger","office",1,0,2,"https://ma.jooble.org/emploi-assistante-administrative/Tanger","","Plusieurs sites réunis. Ignorez les offres en anglais.","بزاف ديال السيتات فبلاصة وحدة. خلي اللي بالنجليزية."],
- ["Conseillère de vente","Magasin de vêtements, Tanger","retail",1,0,0,"https://www.jobsquare.ma/company/1106771/magasin-de-vêtements/","","Horaires de magasin. Bon premier emploi sans diplôme.","وقت الحانوت. مزيانة للبداية بلا ديبلوم."],
- ["Vendeuse","Magasin, Tanger","retail",1,0,0,"https://www.jobsquare.ma/job/6289/vendeuse-à-tanger/","","Demandez l'heure de fermeture : certains centres commerciaux ferment à 22h.","سولي فوقاش كيسدو: شي مراكز تجارية كيسدو مع 10 ديال الليل."],
- ["Vendeuse / responsable de boutique — 3 500 MAD","Offre ANAPEC, Tanger-Assilah","retail",0,1,0,"https://www.wadifapublic.ma/fr/anapec/6c2a30ef-d13f-4087-ad2d-00085e50c99a","","CDI avec salaire affiché. Demande un diplôme et 6 à 12 mois d'expérience.","CDI والخلصة مكتوبة. كيطلبو ديبلوم و 6 حتى 12 شهر ديال التجربة."],
- ["Vendeurs / caissiers","Koton","retail",1,0,0,"https://www.dreamjob.ma/emploi/koton-recrute-vendeurs-caissiers/","","Grande chaîne avec formation et CNSS. Demandez le magasin de Tanger.","شركة كبيرة فيها التكوين والـCNSS. طلبي الحانوت ديال طنجة."],
- ["Conseillères de vente — magasin de Tanger","Mievic Morocco","retail",1,0,0,"https://www.dreamjob.ma/emploi/offres-demploi-a-tanger-rejoignez-lunivers-tendance-de-mievic-morocco/","","Mode. L'expérience aide mais n'est pas obligatoire.","حانوت ديال الحوايج. التجربة مزيانة ولكن ماشي ضرورية."],
- ["Vendeuse numérique","Mega V.Stores, Tanger","retail",1,0,0,"https://ma.indeed.com/cmp/Mega-V.stores-Morocco","","Temps plein dans un magasin d'électronique.","وقت كامل فحانوت ديال الإلكترونيك."],
- ["Toutes les offres vente à Tanger","Jobsquare","retail",1,0,2,"https://www.jobsquare.ma/offres/commerce-vente-tanger/","","Mis à jour chaque jour. Les magasins embauchent le plus vite.","كيتجدد كل نهار. الحوانت هوما اللي كيشغلو بزربة."],
- ["Maîtresse de français — préscolaire","Al Azizia, Tanger","school",0,1,0,"https://www.rekrute.com/al-azizia-emploi-recrutement-313105.html","","Enseigner le français aux petits. Demande DEUG/Bac+2.","تقري الفرنسية للصغار. كيطلبو DEUG/Bac+2."],
- ["Assistante maternelle / éducatrice","Al Jabr et écoles privées","school",1,0,2,"https://ma.indeed.com/q-ecole-emplois.html","","Horaires d'école, vacances libres. Cherchez « Tanger ».","وقت المدرسة، وكتاخدي العطل ديال المدرسة. قلبي على «Tanger»."],
- ["Offres dans les écoles à Tanger","Jooble","school",0,1,2,"https://ma.jooble.org/emploi-enseignante/Tanger","","Écoles privées et cours de soutien en français.","مدارس خاصة ودروس الدعم بالفرنسية."],
- ["Réceptionniste — ouverture d'hôtel","Barceló Tanger","reception",0,0,5,"https://www.dreamjob.ma/emploi/barcelo-tanger-recrute-plusieurs-profils/","","L'hôtel tourne 24h/24. Postulez seulement si on vous donne le matin ou l'après-midi.","الأوطيل خدام 24 ساعة. بعتي غير إلا عطاوك الصباح ولا العشية."]
-];
-// status: 0 check,1 open until 13/12,2 live list,3 old post,4 open until 08/12,5 day shift to confirm
-const ST={fr:["À vérifier","Ouvert jusqu'au 13/12/2026","Liste à jour","Ancienne offre — suivre l'entreprise","Ouvert jusqu'au 08/12/2026","Horaire de jour à confirmer"],dr:["تأكدي واش باقي","مفتوح حتى 13/12/2026","لائحة جديدة","عرض قديم — تبعي الشركة","مفتوح حتى 08/12/2026","تأكدي من خدمة النهار"]};
-const B=[["Indeed Maroc — Tanger","https://ma.indeed.com/Tanger-emplois","Le plus d'offres.","فيه أكثر العروض."],["Jobsquare — Tanger","https://www.jobsquare.ma/offres/commerce-vente-tanger/","Débutantes et centres d'appels.","للي جديدة وللسونطرات."],["ReKrute","https://www.rekrute.com","Grandes entreprises. Créez un compte et ajoutez votre CV.","شركات كبار. ديري كونط وزيدي CV ديالك."],["Emploi.ma","https://www.emploi.ma","Créez une alerte pour Tanger.","ديري تنبيه على طنجة."],["Dreamjob.ma","https://www.dreamjob.ma","Nouvelles offres chaque jour.","عروض جديدة كل نهار."],["ANAPEC — offres Tanger","https://www.wadifapublic.ma/fr/anapec/ville/tanger","Offres de l'État à Tanger.","عروض الدولة فطنجة."],["ANAPEC","https://www.anapec.org","Inscription gratuite, programme Idmaj.","التسجيل فابور، برنامج إدماج."],["Jooble — Tanger","https://ma.jooble.org/emploi-assistante-administrative/Tanger","Plusieurs sites réunis.","بزاف ديال السيتات فبلاصة وحدة."]];
-const CATS=["all","call","office","reception","medical","retail","school"];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let L="fr",cat="all",beg=false,nodeg=false;
-try{L=localStorage.getItem("lang")||"fr"}catch(e){}
-const q=document.getElementById("q"),chips=document.getElementById("chips");
-function chipsHTML(){const t=T[L];chips.innerHTML=CATS.map(c=>`<button class="f" data-c="${c}" aria-pressed="${c===cat}">${t[c]}</button>`).join("")+`<button class="f tog" id="beg" aria-pressed="${beg}">${t.beg}</button><button class="f tog" id="nodeg" aria-pressed="${nodeg}">${t.nodeg}</button>`}
-function draw(){const t=T[L],s=q.value.trim().toLowerCase(),k=L==="fr"?8:9;
- const R=J.filter(j=>(cat==="all"||j[2]===cat)&&(!beg||j[3])&&(!nodeg||!j[4])&&(!s||(j[0]+" "+j[1]+" "+j[8]+" "+j[9]).toLowerCase().includes(s)));
- document.getElementById("count").textContent=t.count(R.length,J.length);
- document.getElementById("grid").innerHTML=R.length?R.map(j=>`<article class="job"><h3 dir="ltr" style="text-align:start">${esc(j[0])}</h3><div class="who" dir="ltr" style="text-align:start">${esc(j[1])}</div><div class="tags"><span class="tag">${t[j[2]]}</span>${j[3]?`<span class="tag ok">${t.tagBeg}</span>`:""}<span class="tag ${j[4]?"":"ok"}">${j[4]?t.tagDeg:t.tagNo}</span><span class="tag st">${ST[L][j[5]]}</span></div><p>${esc(j[k])}</p><div class="go"><a class="btn" href="${esc(j[6])}" target="_blank" rel="noopener">${t.open}</a>${j[7]?`<a class="btn alt" href="${esc(j[7])}" target="_blank" rel="noopener">${t.other}</a>`:""}</div></article>`).join(""):`<div class="empty">${t.empty}</div>`}
-function lang(l){L=l;try{localStorage.setItem("lang",l)}catch(e){}const t=T[l];
- document.documentElement.lang=l==="fr"?"fr":"ar-MA";document.documentElement.dir=l==="fr"?"ltr":"rtl";
- document.getElementById("lfr").setAttribute("aria-pressed",l==="fr");document.getElementById("ldr").setAttribute("aria-pressed",l==="dr");
- document.querySelectorAll("[data-i]").forEach(e=>{const v=t[e.dataset.i];if(typeof v==="string")e.innerHTML=v});
- q.placeholder=t.search;
- document.getElementById("tips").innerHTML=t.tips.map(x=>`<li>${x}</li>`).join("");
- document.getElementById("help").innerHTML=t.help.map(x=>`<li>${x}</li>`).join("");
- document.getElementById("boards").innerHTML=B.map(b=>`<a class="board" href="${esc(b[1])}" target="_blank" rel="noopener"><b dir="ltr">${esc(b[0])}</b><span>${esc(l==="fr"?b[2]:b[3])}</span></a>`).join("");
- chipsHTML();draw();menu()}
-const dr=document.getElementById("drawer"),sc=document.getElementById("scrim"),bg=document.getElementById("burger");
-function setD(o){dr.classList.toggle("open",o);sc.classList.toggle("open",o);dr.setAttribute("aria-hidden",!o);bg.setAttribute("aria-expanded",o);document.body.style.overflow=o?"hidden":""}
-function menu(){const t=T[L];document.getElementById("dcats").innerHTML=CATS.map(c=>`<button class="it${c===cat?" on":""}" data-c="${c}">${t[c]}<small>${c==="all"?J.length:J.filter(j=>j[2]===c).length}</small></button>`).join("");
- document.getElementById("dsecs").innerHTML=[["offres","t1"],["sites","t2"],["conseils","t3"],["message","t4"]].map(([id,k])=>`<a class="it" href="#${id}">${t[k]}</a>`).join("");
- dr.querySelectorAll(".lg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L))}
-bg.onclick=()=>setD(true);sc.onclick=()=>setD(false);document.getElementById("dclose").onclick=()=>setD(false);
-document.addEventListener("keydown",e=>{if(e.key==="Escape")setD(false)});
-dr.addEventListener("click",e=>{const b=e.target.closest("button[data-c],a.it,button[data-l]");if(!b)return;
- if(b.dataset.c){cat=b.dataset.c;chipsHTML();draw();menu();setD(false);document.getElementById("offres").scrollIntoView()}
- else if(b.dataset.l){lang(b.dataset.l);setD(false)}else setD(false)});
-chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
- if(b.dataset.c)cat=b.dataset.c;else if(b.id==="beg")beg=!beg;else if(b.id==="nodeg")nodeg=!nodeg;chipsHTML();draw();menu()});
-q.addEventListener("input",draw);
-document.getElementById("lfr").onclick=()=>lang("fr");document.getElementById("ldr").onclick=()=>lang("dr");
-document.getElementById("copy").addEventListener("click",async()=>{const o=document.getElementById("copied");try{await navigator.clipboard.writeText(document.getElementById("msg").textContent);o.textContent=T[L].copied}catch(err){o.textContent=T[L].copyFail}});
-const tabs=[...document.querySelectorAll("nav.tabs a")];
-const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){tabs.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id))}})},{rootMargin:"-40% 0px -55% 0px"});
-["offres","sites","conseils","message"].forEach(id=>io.observe(document.getElementById(id)));
-lang(L);
-}
+(function(){
+ var b=document.getElementById('copy'),m=document.getElementById('msg'),o=document.getElementById('copied');
+ if(!b||!m)return;
+ b.onclick=function(){
+  var ok=false;
+  try{m.removeAttribute('readonly');m.focus();m.select();m.setSelectionRange(0,99999);ok=document.execCommand('copy');m.setAttribute('readonly','readonly');}catch(err){}
+  o.innerHTML=ok?'Copié !':'Sélectionnez le texte et copiez-le.';
+ };
+})();
 </script>
 </body>
 </html>
